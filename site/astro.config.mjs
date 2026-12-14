@@ -89,6 +89,7 @@ export default defineConfig({
 					items: [
 						{ label: '全平台能力', slug: 'workflows/platform' },
 						{ label: '反馈与需求澄清', slug: 'workflows/feedback' },
+						{ label: '新威通道查询', slug: 'workflows/neware' },
 						{ label: '第三方 Agent 接入', slug: 'agents' },
 						{ label: '电导率预测迭代', slug: 'workflows/conductivity' },
 					],

@@ -80,6 +80,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 | `--no-browser` | — |
+| `--neware` | 在常规权限外申请新威通道只读查询 |
 | `--install-token-stdin` | 从标准输入安全兑换一次性 Agent 安装 Token |
 | `--allow-file-credential` | — |
 
@@ -742,6 +743,22 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 | `--yes` | — |
+
+## `datacore neware channel`
+
+按完整电池条码查询候选通道和最近测点
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+| `--barcode` | 完整电池条码，保留前导零和大小写 |
+| `--json` | — |
 
 ## `datacore tool history`
 

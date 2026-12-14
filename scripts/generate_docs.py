@@ -188,6 +188,7 @@ def write_agent_surfaces(commands: list[dict[str, Any]]) -> None:
         ROOT / "src" / "datacore_cli" / "skills" / "datacore",
         ROOT / "src" / "datacore_cli" / "skills" / "datacore-conductivity",
         ROOT / "src" / "datacore_cli" / "skills" / "datacore-feedback",
+        ROOT / "src" / "datacore_cli" / "skills" / "datacore-neware",
     ]
     skill_files = {source: regular_skill_files(source) for source in skill_dirs}
     for source in skill_dirs:
@@ -257,7 +258,7 @@ def write_agent_surfaces(commands: list[dict[str, Any]]) -> None:
     index_text = """# DataCore CLI
 
 DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
-当前版本覆盖项目、实验、物质、预约、试剂、工具记录与完整电导率预测迭代，
+当前版本覆盖项目、实验、物质、预约、试剂、工具记录、新威通道查询与完整电导率预测迭代，
 并沿用当前登录用户的 DataCore 权限。
 
 - 人类文档：https://datacore-cli.dp.cd.mba/
@@ -266,6 +267,7 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
 - 基础 Skill：https://datacore-cli.dp.cd.mba/skills/datacore/SKILL.md
 - 电导 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md
 - 反馈 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md
+- 新威 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-neware/SKILL.md
 """
     (PUBLIC / "index.md").write_text(index_text, encoding="utf-8")
 
@@ -279,6 +281,7 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
         "- [安装与快速开始](/getting-started/install.md)",
         "- [身份、授权与权限](/getting-started/authentication.md)",
         "- [第三方 Agent 接入](/agents/index.md)",
+        "- [按电池条码查询新威通道](/workflows/neware.md)",
         "- [电导率预测迭代](/workflows/conductivity.md)",
         "- [CLI 命令参考](/reference/commands.md)",
         "- [结构化输出约定](/reference/output-contract.md)",
@@ -291,6 +294,7 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
         "- [DataCore Skill](/skills/datacore/SKILL.md)",
         "- [Conductivity Skill](/skills/datacore-conductivity/SKILL.md)",
         "- [Feedback Skill](/skills/datacore-feedback/SKILL.md)",
+        "- [Neware Skill](/skills/datacore-neware/SKILL.md)",
         "",
     ]
     (PUBLIC / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
@@ -318,6 +322,7 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
                     "https://datacore-cli.dp.cd.mba/skills/datacore/SKILL.md",
                     "https://datacore-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md",
                     "https://datacore-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md",
+                    "https://datacore-cli.dp.cd.mba/skills/datacore-neware/SKILL.md",
                 ],
             },
             ensure_ascii=False,

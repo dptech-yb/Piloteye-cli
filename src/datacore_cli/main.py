@@ -256,12 +256,14 @@ def _auth_login(
     as_json: bool,
     no_browser: bool,
     allow_file_credential: bool,
+    neware: bool = False,
 ) -> int:
+    scopes = [*STANDARD_SCOPES, "neware:read"] if neware else STANDARD_SCOPES
     body = {
         "clientName": "DataCore CLI",
         "deviceName": socket.gethostname(),
         "platform": f"{platform.system()} {platform.release()}",
-        "scopes": STANDARD_SCOPES,
+        "scopes": scopes,
     }
     authorization_warnings: list[str] = []
     with httpx.Client(timeout=20) as client:
@@ -269,11 +271,17 @@ def _auth_login(
         if _unsupported_feedback_scopes(response):
             # Keep every existing permission. Do not weaken an unrelated error,
             # retry an uncertain write, or silently expand an old credential.
-            body["scopes"] = [scope for scope in STANDARD_SCOPES if scope not in FEEDBACK_SCOPES]
+            body["scopes"] = [scope for scope in scopes if scope not in FEEDBACK_SCOPES]
             response = client.post(f"{base_url.rstrip('/')}/api/cli-auth/device/start", json=body)
             authorization_warnings.append(
                 "当前平台尚不支持反馈权限，已保留其他命令的原有授权；"
                 "平台升级后运行 datacore auth login 重新申请反馈权限。"
+            )
+        if neware and response.status_code == 400 and "neware:read" in response.text:
+            raise DataCoreCliError(
+                "该平台暂不支持新威查询授权",
+                code="neware_unavailable",
+                action="请确认平台已升级并开放新威查询。",
             )
         response.raise_for_status()
         data = response.json()
@@ -441,7 +449,11 @@ def _parser() -> argparse.ArgumentParser:
     auth_sub = auth.add_subparsers(dest="auth_command", required=True)
     login = auth_sub.add_parser("login", help="在浏览器中授权当前设备")
     login.add_argument("--no-browser", action="store_true")
-    login.add_argument(
+    login_source = login.add_mutually_exclusive_group()
+    login_source.add_argument(
+        "--neware", action="store_true", help="在常规权限外申请新威通道只读查询"
+    )
+    login_source.add_argument(
         "--install-token-stdin",
         action="store_true",
         help="从标准输入安全兑换一次性 Agent 安装 Token",
@@ -551,6 +563,12 @@ def _parser() -> argparse.ArgumentParser:
     confirm = rsub.add_parser("confirm", help="确认任务")
     confirm.add_argument("id")
     confirm.add_argument("--yes", action="store_true")
+
+    neware = sub.add_parser("neware", help="查询新威同步记录")
+    nsub = neware.add_subparsers(dest="neware_command", required=True)
+    channel = nsub.add_parser("channel", help="按完整电池条码查询候选通道和最近测点")
+    channel.add_argument("--barcode", required=True, help="完整电池条码，保留前导零和大小写")
+    channel.add_argument("--json", action="store_true", dest="as_json", default=argparse.SUPPRESS)
 
     tool = sub.add_parser("tool", help="数据工具")
     tsub = tool.add_subparsers(dest="tool_command", required=True)
@@ -854,13 +872,18 @@ def main(argv: list[str] | None = None) -> int:
                 as_json=args.as_json,
                 no_browser=args.no_browser,
                 allow_file_credential=args.allow_file_credential,
+                neware=args.neware,
             )
         token = load_token(base_url)
         if not token:
             raise DataCoreCliError(
                 "尚未登录 DataCore CLI",
                 code="authentication_required",
-                action="运行 datacore auth login。",
+                action=(
+                    "运行 datacore auth login --neware 申请新威只读权限。"
+                    if args.group == "neware"
+                    else "运行 datacore auth login。"
+                ),
             )
         transport = DataCoreTransport(
             base_url=base_url,

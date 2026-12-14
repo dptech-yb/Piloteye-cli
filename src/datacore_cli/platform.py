@@ -87,6 +87,7 @@ class PlatformEngine:
             "reagent.assign": self._reagent_assign,
             "reagent.status": self._reagent_status,
             "reagent.confirm": self._reagent_confirm,
+            "neware.channel": self._neware_channel,
             "tool.history": self._tool_history,
         }
         handler = handlers.get(command)
@@ -360,6 +361,40 @@ class PlatformEngine:
                 f"/api/cli-platform/reagents/tasks/{recipe_id}/confirm", json_body={}
             ),
         )
+
+    def _neware_channel(self, params: dict[str, Any]) -> dict[str, Any]:
+        raw = params.get("barcode")
+        barcode = raw.strip() if isinstance(raw, str) else ""
+        if not barcode or len(barcode) > 128 or not barcode.isprintable():
+            raise DataCoreCliError("请提供 1–128 位完整电池条码", code="invalid_barcode")
+        try:
+            data = self.transport.post(
+                "/api/cli-platform/neware/channel", json_body={"barcode": barcode}
+            )
+        except DataCoreCliError as exc:
+            if exc.code in {"insufficient_scope", "authentication_required"}:
+                exc.action = (
+                    "运行 datacore auth login --neware 申请只读权限，账号需有新威访问权限。"
+                )
+            elif exc.status_code == 404 or exc.code == "cli_route_not_allowed":
+                exc.action = "请确认所连接的平台已开放新威通道查询。"
+            raise
+        if (
+            not isinstance(data, dict)
+            or data.get("barcode") != barcode
+            or data.get("realtime") is not False
+            or data.get("source") != "neware_replica"
+            or not isinstance(data.get("summary"), str)
+            or not isinstance(data.get("warnings"), list)
+        ):
+            raise DataCoreCliError("平台返回的通道信息无法核验", code="invalid_channel_response")
+        result = self._result(
+            "neware.channel",
+            data["summary"],
+            {k: v for k, v in data.items() if k not in {"summary", "warnings"}},
+        )
+        result["warnings"] = data["warnings"]
+        return result
 
     def _tool_history(self, params: dict[str, Any]) -> dict[str, Any]:
         return self._result(
