@@ -1,6 +1,6 @@
 # DataCore CLI
 
-DataCore CLI 将 DataCore 平台的普通用户能力提供给终端、自动化程序和 AI Agent。当前版本覆盖项目、实验、物质、工站预约、试剂任务、数据工具记录与完整电导率预测迭代，并随安装包提供可安装的 DataCore Skills。
+DataCore CLI 将 DataCore 平台的普通用户能力提供给终端、自动化程序和 AI Agent。当前版本覆盖项目、实验、物质、工站预约、试剂任务、数据工具记录、新威通道查询与完整电导率预测迭代，并随安装包提供可安装的 DataCore Skills。
 
 CLI 始终以当前登录的 DataCore 用户执行，沿用平台项目、实验和操作权限。写操作与云端计算必须显式确认。
 
@@ -25,7 +25,7 @@ irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/install.p
 需要固定版本或不执行引导时，也可以直接安装 GitHub Release 中的 wheel：
 
 ```bash
-python -m pip install https://github.com/dptech-yb/datacore-cli/releases/download/v0.5.0/datacore_cli-0.5.0-py3-none-any.whl
+python -m pip install https://github.com/dptech-yb/datacore-cli/releases/download/v0.6.0/datacore_cli-0.6.0-py3-none-any.whl
 datacore setup
 ```
 
@@ -141,6 +141,18 @@ irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/uninstall
 - GitHub Artifact Attestation 构建来源证明。
 
 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+## 按电池条码查询新威通道（v0.6.0）
+
+在已开放新威查询的平台上，使用有新威查询权限的账号执行以下命令。已有授权不会自动扩权。
+
+```bash
+datacore auth login --neware
+datacore neware channel --barcode "EXAMPLE-001" --json
+datacore skills read datacore-neware
+```
+
+`candidate` 只表示同步记录里的唯一候选。查看 `latestDataTime` 和 `latestSample.recordedAt`，向设备控制系统核实实时占用。多条候选、已复用、记录过期或缺失时，请核对条码、测试 ID 和上机时间。查不到记录不代表通道空闲。
 
 ## 反馈与需求澄清（v0.5.0）
 

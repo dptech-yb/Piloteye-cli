@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1",
   "cli": "datacore",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "generatedFrom": "src/datacore_cli/main.py",
   "commands": [
     {
@@ -347,6 +347,16 @@
           ],
           "required": false,
           "help": "",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "neware",
+          "flags": [
+            "--neware"
+          ],
+          "required": false,
+          "help": "在常规权限外申请新威通道只读查询",
           "choices": [],
           "default": false
         },
@@ -3087,6 +3097,84 @@
         }
       ],
       "requiresConfirmation": true,
+      "supportsJson": true
+    },
+    {
+      "command": "datacore neware channel",
+      "summary": "按完整电池条码查询候选通道和最近测点",
+      "arguments": [
+        {
+          "name": "base_url",
+          "flags": [
+            "--base-url"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": "https://datacore.dp.qifalab.cn"
+        },
+        {
+          "name": "as_json",
+          "flags": [
+            "--json"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "request_id",
+          "flags": [
+            "--request-id"
+          ],
+          "required": false,
+          "help": "为本次调用指定可追踪请求 ID",
+          "choices": [],
+          "default": ""
+        },
+        {
+          "name": "timeout",
+          "flags": [
+            "--timeout"
+          ],
+          "required": false,
+          "help": "HTTP 请求超时秒数",
+          "choices": [],
+          "default": 120.0
+        },
+        {
+          "name": "version",
+          "flags": [
+            "--version"
+          ],
+          "required": false,
+          "help": "show program's version number and exit",
+          "choices": [],
+          "default": null
+        },
+        {
+          "name": "barcode",
+          "flags": [
+            "--barcode"
+          ],
+          "required": true,
+          "help": "完整电池条码，保留前导零和大小写",
+          "choices": [],
+          "default": null
+        },
+        {
+          "name": "as_json",
+          "flags": [
+            "--json"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": null
+        }
+      ],
+      "requiresConfirmation": false,
       "supportsJson": true
     },
     {

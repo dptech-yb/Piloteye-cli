@@ -1,0 +1,4 @@
+interface:
+  display_name: "DataCore Neware"
+  short_description: "按电池条码查询新威同步记录中的设备、候选通道和测点"
+  default_prompt: "请根据我提供的电池条码查新威通道，说明数据时间和不确定性。"

@@ -6,7 +6,7 @@
       "type": "archive",
       "description": "Use DataCore platform capabilities through the datacore CLI. Apply when a user asks to inspect or operate DataCore projects, experiments, conductivity optimization, reports, tools, reservations, reagents, or other DataCore resources. The CLI always acts as the signed-in DataCore user and preserves platform permissions.",
       "url": "datacore.zip",
-      "digest": "sha256:ca71f7d23e6888d372e3d0672119fa78b6003a3a4464d25302fc09095df62ba4"
+      "digest": "sha256:921923bdbb58169f8d7e12b0609b0844afeabd89c994358429f7de8890cf095a"
     },
     {
       "name": "datacore-conductivity",
@@ -21,6 +21,13 @@
       "description": "Clarify and submit DataCore feedback when a user wants a page or tool changed, requests a new feature, or needs to review or accept an existing request. Ask plain-language questions, confirm the user's intent, then use the DataCore CLI.",
       "url": "datacore-feedback.zip",
       "digest": "sha256:d708a8f9fb707e87c8bb3bd4b7c897e145883c0465d4ffe8b44a4139eb989359"
+    },
+    {
+      "name": "datacore-neware",
+      "type": "archive",
+      "description": "按电池或电芯完整条码查新威设备、测试通道和同步测点。Use for read-only Neware battery barcode to channel lookup, including ambiguous, stale or reused channels.",
+      "url": "datacore-neware.zip",
+      "digest": "sha256:245eba3c549b67ac87ab8d657890b56ca00b934f3fc14f26533f63658e0d0115"
     }
   ]
 }

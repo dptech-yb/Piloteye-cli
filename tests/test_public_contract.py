@@ -62,6 +62,7 @@ def test_skills_install_is_idempotent(monkeypatch, tmp_path: Path, capsys) -> No
         "datacore",
         "datacore-conductivity",
         "datacore-feedback",
+        "datacore-neware",
     ]
     assert first["data"]["canonicalPath"] == str(tmp_path / ".agents" / "skills")
     assert (tmp_path / ".agents" / "skills" / "datacore" / "SKILL.md").is_file()
@@ -72,6 +73,7 @@ def test_skills_install_is_idempotent(monkeypatch, tmp_path: Path, capsys) -> No
         "datacore",
         "datacore-conductivity",
         "datacore-feedback",
+        "datacore-neware",
     ]
 
 

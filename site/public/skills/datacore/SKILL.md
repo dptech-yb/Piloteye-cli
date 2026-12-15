@@ -2,7 +2,7 @@
 name: datacore
 description: "Use DataCore platform capabilities through the datacore CLI. Apply when a user asks to inspect or operate DataCore projects, experiments, conductivity optimization, reports, tools, reservations, reagents, or other DataCore resources. The CLI always acts as the signed-in DataCore user and preserves platform permissions."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   requires:
     bins: ["datacore"]
   cliHelp: "datacore --help"
@@ -21,6 +21,7 @@ Use `datacore` as the deterministic execution layer. Do not reproduce DataCore b
 7. Check `datacore --json quota` before large batches. Quotas belong to the DataCore user, reset at Beijing midnight, and are shared by CLI, Skills, and third-party Agents.
 8. If the task concerns conductivity optimization, read the sibling `datacore-conductivity/SKILL.md` and follow it.
 9. If the user wants a DataCore change or new feature, read the sibling `datacore-feedback/SKILL.md`: clarify the user's needs and obtain confirmation before submitting feedback.
+10. To find the Neware channel for a battery barcode, use the sibling `datacore-neware/SKILL.md`. Report the last synchronized observation only. Never use it to control a device.
 
 When the user has not already identified a project or experiment, discover them in user-facing order: run `project list`, then `experiment list --project-id ID`. Present names rather than internal identifiers and ask only when more than one reasonable choice remains.
 
