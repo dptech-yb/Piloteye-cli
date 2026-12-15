@@ -46,7 +46,7 @@ jobs:
       - name: Test one-command installer against local release assets
         run: |
           cp install.sh install.ps1 uninstall.sh uninstall.ps1 dist/
-          (cd dist && sha256sum -- ./* | sed 's#  \./#  #' > SHA256SUMS)
+          (cd dist && sha256sum -- *.whl *.tar.gz *.sh *.ps1 > SHA256SUMS && sha256sum --check SHA256SUMS)
           python -m http.server 8765 --directory dist >/tmp/datacore-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
@@ -106,7 +106,7 @@ jobs:
           python -m pip install build
           python -m build
           cp install.sh install.ps1 uninstall.sh uninstall.ps1 dist/
-          (cd dist && shasum -a 256 ./* | sed 's#  \./#  #' > SHA256SUMS)
+          (cd dist && shasum -a 256 *.whl *.tar.gz *.sh *.ps1 > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
       - name: Install from local release
         run: |
           python -m http.server 8765 --directory dist >/tmp/datacore-http.log 2>&1 &
@@ -149,7 +149,8 @@ jobs:
           python -m pip install build
           python -m build
           Copy-Item install.sh, install.ps1, uninstall.sh, uninstall.ps1 dist/
-          Get-ChildItem dist -File | ForEach-Object {
+          $assets = Get-ChildItem dist -File | Where-Object { $_.Name -notlike 'SHA256SUMS*' }
+          $assets | ForEach-Object {
             $hash = (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()
             "$hash  $($_.Name)"
           } | Set-Content -Encoding ascii dist/SHA256SUMS
