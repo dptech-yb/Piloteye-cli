@@ -25,7 +25,7 @@ irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/install.p
 需要固定版本或不执行引导时，也可以直接安装 GitHub Release 中的 wheel：
 
 ```bash
-python -m pip install https://github.com/dptech-yb/datacore-cli/releases/download/v0.6.0/datacore_cli-0.6.0-py3-none-any.whl
+python -m pip install https://github.com/dptech-yb/datacore-cli/releases/download/v0.7.0/datacore_cli-0.7.0-py3-none-any.whl
 datacore setup
 ```
 
@@ -142,15 +142,18 @@ irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/uninstall
 
 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
 
-## 按电池条码查询新威通道（v0.6.0）
+## 新威通道与历史测点（v0.7.0）
 
 在已开放新威查询的平台上，使用有新威查询权限的账号执行以下命令。已有授权不会自动扩权。
 
 ```bash
 datacore auth login --neware
 datacore neware channel --barcode "EXAMPLE-001" --json
+datacore neware records --test-id 12345 --all --json > records.json
 datacore skills read datacore-neware
 ```
+
+将示例 12345 换成通道查询返回的测试 ID。历史数据在 `data.points`。大任务可用 `--limit 500` 逐页读取，保存 `data.nextCursor`，下次用 `--cursor` 续读或取新增测点。[使用说明](https://datacore-cli.dp.cd.mba/workflows/neware/)
 
 `candidate` 只表示同步记录里的唯一候选。查看 `latestDataTime` 和 `latestSample.recordedAt`，向设备控制系统核实实时占用。多条候选、已复用、记录过期或缺失时，请核对条码、测试 ID 和上机时间。查不到记录不代表通道空闲。
 

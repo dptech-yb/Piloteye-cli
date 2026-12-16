@@ -451,7 +451,7 @@ def _parser() -> argparse.ArgumentParser:
     login.add_argument("--no-browser", action="store_true")
     login_source = login.add_mutually_exclusive_group()
     login_source.add_argument(
-        "--neware", action="store_true", help="在常规权限外申请新威通道只读查询"
+        "--neware", action="store_true", help="在常规权限外申请新威通道与历史测点只读查询"
     )
     login_source.add_argument(
         "--install-token-stdin",
@@ -569,6 +569,13 @@ def _parser() -> argparse.ArgumentParser:
     channel = nsub.add_parser("channel", help="按完整电池条码查询候选通道和最近测点")
     channel.add_argument("--barcode", required=True, help="完整电池条码，保留前导零和大小写")
     channel.add_argument("--json", action="store_true", dest="as_json", default=argparse.SUPPRESS)
+
+    records = nsub.add_parser("records", help="按 Test ID 读取新威历史测点，支持分页和增量")
+    records.add_argument("--test-id", required=True, help="通道查询返回的测试 ID")
+    records.add_argument("--limit", type=int, default=500, help="每页 1–2000 点，默认 500")
+    records.add_argument("--cursor", help="同一次测试上次返回的 nextCursor，仅读取其后的点")
+    records.add_argument("--all", action="store_true", help="自动翻页，合并输出当前可读测点")
+    records.add_argument("--json", action="store_true", dest="as_json", default=argparse.SUPPRESS)
 
     tool = sub.add_parser("tool", help="数据工具")
     tsub = tool.add_subparsers(dest="tool_command", required=True)
