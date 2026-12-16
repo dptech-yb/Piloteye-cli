@@ -77,7 +77,7 @@
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 | `--no-browser` | — |
-| `--neware` | 在常规权限外申请新威通道只读查询 |
+| `--neware` | 在常规权限外申请新威通道与历史测点只读查询 |
 | `--install-token-stdin` | 从标准输入安全兑换一次性 Agent 安装 Token |
 | `--allow-file-credential` | — |
 
@@ -755,6 +755,25 @@
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 | `--barcode` | 完整电池条码，保留前导零和大小写 |
+| `--json` | — |
+
+## `datacore neware records`
+
+按 Test ID 读取新威历史测点，支持分页和增量
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+| `--test-id` | 通道查询返回的测试 ID |
+| `--limit` | 每页 1–2000 点，默认 500 |
+| `--cursor` | 同一次测试上次返回的 nextCursor，仅读取其后的点 |
+| `--all` | 自动翻页，合并输出当前可读测点 |
 | `--json` | — |
 
 ## `datacore tool history`

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -88,6 +89,7 @@ class PlatformEngine:
             "reagent.status": self._reagent_status,
             "reagent.confirm": self._reagent_confirm,
             "neware.channel": self._neware_channel,
+            "neware.records": self._neware_records,
             "tool.history": self._tool_history,
         }
         handler = handlers.get(command)
@@ -394,6 +396,84 @@ class PlatformEngine:
             {k: v for k, v in data.items() if k not in {"summary", "warnings"}},
         )
         result["warnings"] = data["warnings"]
+        return result
+
+    def _neware_records(self, params: dict[str, Any]) -> dict[str, Any]:
+        test_id = params.get("test_id", params.get("testId"))
+        limit = params.get("limit", 500)
+        cursor = params.get("cursor")
+        collect = params.get("all", False)
+        if not isinstance(test_id, str) or not re.fullmatch(r"[1-9][0-9]{0,19}", test_id):
+            raise DataCoreCliError("请提供测试记录中的数字 Test ID", code="invalid_test_id")
+        if type(limit) is not int or not 1 <= limit <= 2000 or type(collect) is not bool:
+            raise DataCoreCliError("每页测点数应为 1–2000", code="invalid_limit")
+        if cursor is not None and (not isinstance(cursor, str) or not 1 <= len(cursor) <= 128):
+            raise DataCoreCliError("请使用上次查询的 nextCursor", code="invalid_cursor")
+
+        points: list[dict[str, Any]] = []
+        warnings: list[str] = []
+        seen = {cursor}
+        while True:
+            body = {"testId": test_id, "limit": limit}
+            if cursor is not None:
+                body["cursor"] = cursor
+            try:
+                page = self.transport.post("/api/cli-platform/neware/records", json_body=body)
+            except DataCoreCliError as exc:
+                if exc.code in {"insufficient_scope", "authentication_required"}:
+                    exc.action = "运行 datacore auth login --neware 申请新威只读权限。"
+                elif exc.status_code == 404 or exc.code == "cli_route_not_allowed":
+                    exc.action = "请确认所连接的平台已开放新威逐点查询。"
+                elif exc.status_code == 422:
+                    exc.action = "请核对测试 ID，并使用同一次测试返回的 nextCursor。"
+                raise
+            if (
+                not isinstance(page, dict)
+                or page.get("testId") != test_id
+                or page.get("source") != "neware_replica"
+                or page.get("realtime") is not False
+                or page.get("status") not in ("ok", "empty", "not_found")
+                or not isinstance(page.get("summary"), str)
+                or not isinstance(page.get("warnings"), list)
+                or not all(isinstance(w, str) for w in page["warnings"])
+                or not isinstance(page.get("points"), list)
+                or len(page["points"]) > limit
+                or not all(isinstance(p, dict) and "recordedAt" in p for p in page["points"])
+                or type(page.get("hasMore")) is not bool
+            ):
+                raise DataCoreCliError("平台返回的测点无法核验", code="invalid_records_response")
+            next_cursor = page.get("nextCursor")
+            if page["points"]:
+                if (
+                    page["status"] != "ok"
+                    or not isinstance(next_cursor, str)
+                    or not 1 <= len(next_cursor) <= 128
+                    or next_cursor in seen
+                ):
+                    raise DataCoreCliError(
+                        "测点分页游标无效或重复", code="invalid_records_response"
+                    )
+            elif page["hasMore"] or next_cursor != cursor or points:
+                raise DataCoreCliError(
+                    "测点分页结果不完整，请重试", code="invalid_records_response"
+                )
+            warnings.extend(page["warnings"])
+            points.extend(page["points"])
+            if not collect or not page["hasMore"]:
+                break
+            if len(points) >= 200_000:
+                raise DataCoreCliError(
+                    "单次汇总超过 20 万点，请移除 --all 并用 --cursor 分页保存。",
+                    code="records_too_large",
+                )
+            seen.add(next_cursor)
+            cursor = next_cursor
+
+        data = {k: v for k, v in page.items() if k not in {"summary", "warnings"}}
+        data.update(points=points, count=len(points))
+        summary = f"已读取 {len(points)} 个新威同步测点" if points else page["summary"]
+        result = self._result("neware.records", summary, data)
+        result["warnings"] = list(dict.fromkeys(warnings))
         return result
 
     def _tool_history(self, params: dict[str, Any]) -> dict[str, Any]:

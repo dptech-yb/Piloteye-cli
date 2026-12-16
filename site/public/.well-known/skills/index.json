@@ -32,7 +32,7 @@
     },
     {
       "name": "datacore-neware",
-      "description": "按电池或电芯完整条码查新威设备、测试通道和同步测点。Use for read-only Neware battery barcode to channel lookup, including ambiguous, stale or reused channels.",
+      "description": "按电池条码查新威通道，按 Test ID 分页或增量读取历史电压、电流、容量、能量，供绘制曲线。Use for read-only Neware battery barcode to channel lookup, including ambiguous, stale or reused channels.",
       "files": [
         "SKILL.md",
         "agents/openai.yaml"

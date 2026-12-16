@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1",
   "cli": "datacore",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "generatedFrom": "src/datacore_cli/main.py",
   "commands": [
     {
@@ -356,7 +356,7 @@
             "--neware"
           ],
           "required": false,
-          "help": "在常规权限外申请新威通道只读查询",
+          "help": "在常规权限外申请新威通道与历史测点只读查询",
           "choices": [],
           "default": false
         },
@@ -3162,6 +3162,114 @@
           "help": "完整电池条码，保留前导零和大小写",
           "choices": [],
           "default": null
+        },
+        {
+          "name": "as_json",
+          "flags": [
+            "--json"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": null
+        }
+      ],
+      "requiresConfirmation": false,
+      "supportsJson": true
+    },
+    {
+      "command": "datacore neware records",
+      "summary": "按 Test ID 读取新威历史测点，支持分页和增量",
+      "arguments": [
+        {
+          "name": "base_url",
+          "flags": [
+            "--base-url"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": "https://datacore.dp.qifalab.cn"
+        },
+        {
+          "name": "as_json",
+          "flags": [
+            "--json"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "request_id",
+          "flags": [
+            "--request-id"
+          ],
+          "required": false,
+          "help": "为本次调用指定可追踪请求 ID",
+          "choices": [],
+          "default": ""
+        },
+        {
+          "name": "timeout",
+          "flags": [
+            "--timeout"
+          ],
+          "required": false,
+          "help": "HTTP 请求超时秒数",
+          "choices": [],
+          "default": 120.0
+        },
+        {
+          "name": "version",
+          "flags": [
+            "--version"
+          ],
+          "required": false,
+          "help": "show program's version number and exit",
+          "choices": [],
+          "default": null
+        },
+        {
+          "name": "test_id",
+          "flags": [
+            "--test-id"
+          ],
+          "required": true,
+          "help": "通道查询返回的测试 ID",
+          "choices": [],
+          "default": null
+        },
+        {
+          "name": "limit",
+          "flags": [
+            "--limit"
+          ],
+          "required": false,
+          "help": "每页 1–2000 点，默认 500",
+          "choices": [],
+          "default": 500
+        },
+        {
+          "name": "cursor",
+          "flags": [
+            "--cursor"
+          ],
+          "required": false,
+          "help": "同一次测试上次返回的 nextCursor，仅读取其后的点",
+          "choices": [],
+          "default": null
+        },
+        {
+          "name": "all",
+          "flags": [
+            "--all"
+          ],
+          "required": false,
+          "help": "自动翻页，合并输出当前可读测点",
+          "choices": [],
+          "default": false
         },
         {
           "name": "as_json",
