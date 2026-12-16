@@ -6,7 +6,7 @@
       "type": "archive",
       "description": "Use DataCore platform capabilities through the datacore CLI. Apply when a user asks to inspect or operate DataCore projects, experiments, conductivity optimization, reports, tools, reservations, reagents, or other DataCore resources. The CLI always acts as the signed-in DataCore user and preserves platform permissions.",
       "url": "datacore.zip",
-      "digest": "sha256:78f843be8cef52fce0d4502eb6077d079f387a3fe0fe1b5e5d9ed718a578796f"
+      "digest": "sha256:968a9f7d5edb97db08b58dd2ddb0c21d99d4b676aabe518b2089f328f6bdfd30"
     },
     {
       "name": "datacore-conductivity",

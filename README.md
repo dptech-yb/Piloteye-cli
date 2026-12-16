@@ -1,6 +1,6 @@
 # DataCore CLI
 
-DataCore CLI 将 DataCore 平台的普通用户能力提供给终端、自动化程序和 AI Agent。当前版本覆盖项目、实验、物质、工站预约、试剂任务、数据工具记录、新威通道查询与完整电导率预测迭代，并随安装包提供可安装的 DataCore Skills。
+DataCore CLI 将 DataCore 平台的普通用户能力提供给终端、自动化程序和 AI Agent。当前版本覆盖项目、实验、物质、工站预约、试剂任务、数据工具记录、UniLab 回传表格、新威通道查询与完整电导率预测迭代，并随安装包提供可安装的 DataCore Skills。
 
 CLI 始终以当前登录的 DataCore 用户执行，沿用平台项目、实验和操作权限。写操作与云端计算必须显式确认。
 
@@ -25,7 +25,7 @@ irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/install.p
 需要固定版本或不执行引导时，也可以直接安装 GitHub Release 中的 wheel：
 
 ```bash
-python -m pip install https://github.com/dptech-yb/datacore-cli/releases/download/v0.7.0/datacore_cli-0.7.0-py3-none-any.whl
+python -m pip install https://github.com/dptech-yb/datacore-cli/releases/download/v0.8.0/datacore_cli-0.8.0-py3-none-any.whl
 datacore setup
 ```
 
@@ -141,6 +141,18 @@ irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/uninstall
 - GitHub Artifact Attestation 构建来源证明。
 
 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+## UniLab 回传表格（v0.8.0）
+
+```bash
+datacore auth login --unilab
+datacore unilab devices --json
+datacore unilab list --filename example.csv --json
+datacore unilab rows --upload-id 42 --all --json
+datacore unilab download --upload-id 42 --output original.csv
+```
+
+将 42 换成 `data.items` 中的文件 ID。账号需要有 UniLab 数据读取权限。同时使用新威请运行 `datacore auth login --unilab --neware`。[按设备、日期回溯和下载原件](https://datacore-cli.dp.cd.mba/workflows/unilab/)
 
 ## 新威通道与历史测点（v0.7.0）
 

@@ -77,6 +77,7 @@ class DataCoreTransport:
                 "content": response.content,
                 "contentType": response.headers.get("content-type"),
                 "contentDisposition": response.headers.get("content-disposition"),
+                "sha256": response.headers.get("x-content-sha256"),
                 "demoBasis": response.headers.get("x-demo-basis"),
             }
         if not response.content:
@@ -141,6 +142,12 @@ class DataCoreTransport:
         except ValueError:
             body = {"detail": response.text[:2000]}
         detail = body.get("detail", body) if isinstance(body, dict) else body
+        if (
+            isinstance(detail, dict)
+            and detail.get("ok") is False
+            and isinstance(detail.get("error"), dict)
+        ):
+            detail = detail["error"]
         code = "http_error"
         message = f"DataCore 返回 HTTP {response.status_code}"
         action = ""

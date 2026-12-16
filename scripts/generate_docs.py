@@ -258,7 +258,7 @@ def write_agent_surfaces(commands: list[dict[str, Any]]) -> None:
     index_text = """# DataCore CLI
 
 DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
-当前版本覆盖项目、实验、物质、预约、试剂、工具记录、新威通道查询与完整电导率预测迭代，
+支持项目、实验、物质、预约、试剂、工具记录、UniLab 回传表格、新威数据与电导率预测迭代，
 并沿用当前登录用户的 DataCore 权限。
 
 - 人类文档：https://datacore-cli.dp.cd.mba/
@@ -281,6 +281,7 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
         "- [安装与快速开始](/getting-started/install.md)",
         "- [身份、授权与权限](/getting-started/authentication.md)",
         "- [第三方 Agent 接入](/agents/index.md)",
+        "- [回溯 UniLab 已回传的 CSV](/workflows/unilab.md)",
         "- [按电池条码查询新威通道](/workflows/neware.md)",
         "- [电导率预测迭代](/workflows/conductivity.md)",
         "- [CLI 命令参考](/reference/commands.md)",

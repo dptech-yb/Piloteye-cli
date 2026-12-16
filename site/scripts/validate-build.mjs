@@ -14,6 +14,7 @@ const required = [
   'skills/datacore-feedback/SKILL.md',
   'skills/datacore-neware/SKILL.md',
   'workflows/neware/index.html',
+  'workflows/unilab/index.html',
   'workflows/feedback/index.html',
   '.well-known/agent-skills/index.json',
   '.well-known/agent-skills/datacore.zip',
