@@ -4,30 +4,30 @@
     {
       "name": "datacore",
       "type": "archive",
-      "description": "Use DataCore platform capabilities through the datacore CLI. Apply when a user asks to inspect or operate DataCore projects, experiments, conductivity optimization, reports, tools, reservations, reagents, or other DataCore resources. The CLI always acts as the signed-in DataCore user and preserves platform permissions.",
+      "description": "Use Piloteye Data platform capabilities through the Piloteye Data CLI. Apply when a user asks to inspect or operate Piloteye Data projects, experiments, conductivity optimization, reports, tools, reservations, reagents, or other Piloteye Data resources. The CLI always acts as the signed-in Piloteye Data user and preserves platform permissions.",
       "url": "datacore.zip",
-      "digest": "sha256:78f843be8cef52fce0d4502eb6077d079f387a3fe0fe1b5e5d9ed718a578796f"
+      "digest": "sha256:9a78c7a1483c1818683b091ceebabee070a1fd2762aaed0c4803ebe70bba8d82"
     },
     {
       "name": "datacore-conductivity",
       "type": "archive",
-      "description": "Inspect and operate DataCore's conductivity Bayesian-optimization loop through the datacore CLI. Apply for conductivity round status, recommendations, UniLab exports, measured-result validation/upload, five-fold training, fold recovery, model comparison, stop/continue decisions, or opening the next round.",
+      "description": "Inspect and operate Piloteye Data's conductivity Bayesian-optimization loop through the Piloteye Data CLI. Apply for conductivity round status, recommendations, UniLab exports, measured-result validation/upload, five-fold training, fold recovery, model comparison, stop/continue decisions, or opening the next round.",
       "url": "datacore-conductivity.zip",
-      "digest": "sha256:8fc2d85c3211c730fc3636ea42a93959c84836c08438a23a8f3fdb99e629171f"
+      "digest": "sha256:ea7ae98de7b6a118ea2ac93858e65989a1d3f06cab089dd13cba2c75f1f1f87f"
     },
     {
       "name": "datacore-feedback",
       "type": "archive",
-      "description": "Clarify and submit DataCore feedback when a user wants a page or tool changed, requests a new feature, or needs to review or accept an existing request. Ask plain-language questions, confirm the user's intent, then use the DataCore CLI.",
+      "description": "Clarify and submit Piloteye Data feedback when a user wants a page or tool changed, requests a new feature, or needs to review or accept an existing request. Ask plain-language questions, confirm the user's intent, then use the Piloteye Data CLI.",
       "url": "datacore-feedback.zip",
-      "digest": "sha256:d708a8f9fb707e87c8bb3bd4b7c897e145883c0465d4ffe8b44a4139eb989359"
+      "digest": "sha256:972ec4ef31175260a104100b1d65e745660923e287160d109ea898a0d4d8b3fd"
     },
     {
       "name": "datacore-neware",
       "type": "archive",
       "description": "按电池条码查新威通道，按 Test ID 分页或增量读取历史电压、电流、容量、能量，供绘制曲线。Use for read-only Neware battery barcode to channel lookup, including ambiguous, stale or reused channels.",
       "url": "datacore-neware.zip",
-      "digest": "sha256:8ab6233532a8278198cd8d5f3af8b8a5009773fecf74109210009269079f28b2"
+      "digest": "sha256:ab9cfb1b0e146fdf904ab3d627e56876ee398eafbe2f95bba0410c4e795b8b04"
     }
   ]
 }

@@ -6,7 +6,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Repo = "dptech-yb/datacore-cli"
+$Repo = "dptech-yb/Piloteye-cli"
 $InstallRoot = if ($env:DATACORE_INSTALL_ROOT) { $env:DATACORE_INSTALL_ROOT } else { Join-Path $env:LOCALAPPDATA "DataCore\CLI" }
 $VenvRoot = Join-Path $InstallRoot "venv"
 $ScriptsDir = Join-Path $VenvRoot "Scripts"
@@ -22,7 +22,7 @@ if ($Uninstall) {
         exit $LASTEXITCODE
     }
     if (-not (Test-Path -LiteralPath $InstallRoot)) {
-        Write-Host "DataCore CLI is not installed."
+        Write-Host "Piloteye Data CLI is not installed."
         exit 0
     }
     $TrimChars = [char[]]"\/"
@@ -33,17 +33,17 @@ if ($Uninstall) {
         throw "Refusing uninstall from unsafe path: $ResolvedRoot"
     }
     if (-not (Test-Path -LiteralPath $InstallMarker) -and -not (Test-Path -LiteralPath $DataCoreExe)) {
-        throw "Refusing uninstall: $ResolvedRoot is not a DataCore CLI installation."
+        throw "Refusing uninstall: $ResolvedRoot is not a Piloteye Data CLI installation."
     }
     if (Test-Path $DataCoreExe) {
         try { & $DataCoreExe auth logout | Out-Null } catch { }
         try { & $DataCoreExe skills uninstall --yes | Out-Null }
-        catch { Write-Warning "DataCore Skills could not be removed automatically." }
+        catch { Write-Warning "Piloteye Data Skills could not be removed automatically." }
     }
     Remove-Item -Recurse -Force $InstallRoot -ErrorAction SilentlyContinue
     $parts = ([Environment]::GetEnvironmentVariable("Path", "User") -split ";") | Where-Object { $_ -and $_ -ne $ScriptsDir }
     [Environment]::SetEnvironmentVariable("Path", ($parts -join ";"), "User")
-    Write-Host "DataCore CLI and DataCore Skills were removed."
+    Write-Host "Piloteye Data CLI and Piloteye Data Skills were removed."
     exit 0
 }
 
@@ -67,19 +67,23 @@ if (-not $Version -or $Version -eq "latest") {
 }
 if (-not $Version.StartsWith("v")) { $Version = "v$Version" }
 $PackageVersion = $Version.Substring(1)
-$Wheel = "datacore_cli-$PackageVersion-py3-none-any.whl"
+$Wheel = "piloteye_data-$PackageVersion-py3-none-any.whl"
+$LegacyWheel = "datacore_cli-$PackageVersion-py3-none-any.whl"
 $UninstallerName = "uninstall.ps1"
 $Base = if ($env:DATACORE_RELEASE_BASE) { $env:DATACORE_RELEASE_BASE } else { "https://github.com/$Repo/releases/download/$Version" }
 $TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("datacore-cli-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $TempRoot | Out-Null
 
 try {
-    Write-Host "Downloading DataCore CLI $Version..."
-    Invoke-WebRequest -Uri "$Base/$Wheel" -OutFile (Join-Path $TempRoot $Wheel)
+    Write-Host "Downloading Piloteye Data CLI $Version..."
     Invoke-WebRequest -Uri "$Base/SHA256SUMS" -OutFile (Join-Path $TempRoot "SHA256SUMS")
     Invoke-WebRequest -Uri "$Base/$UninstallerName" -OutFile (Join-Path $TempRoot $UninstallerName)
+    $Primary = Get-Content (Join-Path $TempRoot "SHA256SUMS") | Where-Object { $_ -match "\s\*?$([regex]::Escape($Wheel))$" }
+    $Legacy = Get-ChildItem -Path (Join-Path $VenvRoot "Lib\site-packages\datacore_cli-*.dist-info") -ErrorAction SilentlyContinue
+    if (-not $Primary -or $Legacy) { $Wheel = $LegacyWheel }
     $checksumLine = Get-Content (Join-Path $TempRoot "SHA256SUMS") | Where-Object { $_ -match "\s\*?$([regex]::Escape($Wheel))$" } | Select-Object -First 1
     if (-not $checksumLine) { throw "Release checksum entry is missing." }
+    Invoke-WebRequest -Uri "$Base/$Wheel" -OutFile (Join-Path $TempRoot $Wheel)
     $Expected = ($checksumLine -split "\s+")[0].ToLowerInvariant()
     $Actual = (Get-FileHash -Algorithm SHA256 (Join-Path $TempRoot $Wheel)).Hash.ToLowerInvariant()
     if ($Actual -ne $Expected) { throw "SHA256 verification failed; refusing installation." }
@@ -106,9 +110,15 @@ try {
         [Environment]::SetEnvironmentVariable("Path", ($PathParts -join ";"), "User")
         Write-Host "Added $ScriptsDir to the user PATH."
     }
-    $env:Path = "$ScriptsDir;$env:Path"
+    foreach ($Name in @("pd", "pe", "piloteye", "piloteye-data", "dc", "datacore")) {
+        $Existing = Get-Command $Name -ErrorAction SilentlyContinue
+        if ($Existing -and $Existing.Source -ne (Join-Path $ScriptsDir "$Name.exe")) {
+            Write-Warning "Kept existing command $Name. Use $ScriptsDir\$Name.exe instead."
+        }
+    }
+    if (($env:Path -split ";") -notcontains $ScriptsDir) { $env:Path += ";$ScriptsDir" }
 
-    Write-Host "Installed DataCore CLI $PackageVersion."
+    Write-Host "Installed Piloteye Data CLI $PackageVersion."
     if (-not $NoSetup) {
         if ($AllowFileCredential) { & $DataCoreExe setup --allow-file-credential }
         else { & $DataCoreExe setup }

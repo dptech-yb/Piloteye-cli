@@ -123,7 +123,7 @@ def test_skills_install_supports_explicit_agent_and_read(
     assert main(["--json", "skills", "read", "datacore"]) == 0
     skill = json.loads(capsys.readouterr().out)
     assert skill["data"]["name"] == "datacore"
-    assert "DataCore" in skill["data"]["content"]
+    assert "Piloteye Data" in skill["data"]["content"]
 
 
 def test_skills_uninstall_ignores_tampered_adapter_path(
@@ -183,7 +183,7 @@ def test_unix_uninstaller_refuses_unmarked_directory(tmp_path: Path) -> None:
     )
 
     assert completed.returncode != 0
-    assert "not a DataCore CLI installation" in completed.stderr
+    assert "not a Piloteye Data CLI installation" in completed.stderr
     assert sentinel.read_text(encoding="utf-8") == "do not delete\n"
 
 
@@ -321,10 +321,12 @@ def test_standalone_uninstaller_times_out_stuck_logout(tmp_path: Path) -> None:
     assert "Remote session revocation could not be confirmed" in completed.stderr
 
 
-def test_update_downloads_verified_github_release(monkeypatch) -> None:
+@pytest.mark.parametrize("distribution", ["piloteye-data", "datacore-cli"])
+def test_update_downloads_verified_github_release(monkeypatch, distribution) -> None:
+    monkeypatch.setattr("datacore_cli.main._distribution", lambda: distribution)
     wheel_content = b"verified wheel"
     wheel_digest = __import__("hashlib").sha256(wheel_content).hexdigest()
-    wheel_name = "datacore_cli-0.4.0-py3-none-any.whl"
+    wheel_name = distribution.replace("-", "_") + "-0.4.0-py3-none-any.whl"
 
     class Response:
         def __init__(
@@ -428,8 +430,10 @@ def test_json_uninstall_is_one_machine_readable_document(monkeypatch, capsys) ->
     assert payload["data"]["removed"] == ["datacore"]
 
 
-def test_update_rejects_release_with_wrong_checksum(monkeypatch) -> None:
-    wheel_name = "datacore_cli-0.4.0-py3-none-any.whl"
+@pytest.mark.parametrize("distribution", ["piloteye-data", "datacore-cli"])
+def test_update_rejects_release_with_wrong_checksum(monkeypatch, distribution) -> None:
+    monkeypatch.setattr("datacore_cli.main._distribution", lambda: distribution)
+    wheel_name = distribution.replace("-", "_") + "-0.4.0-py3-none-any.whl"
 
     class Response:
         def __init__(self, url: str, *, content: bytes = b"", text: str = "") -> None:

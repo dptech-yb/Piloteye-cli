@@ -8,30 +8,30 @@ export default defineConfig({
 	integrations: [
 		sitemap(),
 		starlight({
-			title: 'DataCore CLI',
-			description: '从终端与 AI Agent 安全调用 DataCore 工作流',
+			title: 'Piloteye Data CLI',
+			description: '从终端与 AI Agent 安全调用 Piloteye Data 工作流',
 			defaultLocale: 'root',
 			locales: { root: { label: '简体中文', lang: 'zh-CN' } },
 			lastUpdated: true,
 			favicon: '/favicon.png',
 			logo: {
 				src: './src/assets/datacore-logo.png',
-				alt: 'DataCore',
+				alt: 'Piloteye Data',
 				replacesTitle: false,
 			},
 			customCss: ['./src/styles/custom.css'],
 			social: [
-				{ icon: 'external', label: '打开 DataCore 平台', href: 'https://datacore.dp.qifalab.cn/' },
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/dptech-yb/datacore-cli' },
+				{ icon: 'external', label: '打开 Piloteye Data 平台', href: 'https://piloteyedata.dp.qifalab.cn/' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/dptech-yb/Piloteye-cli' },
 			],
 			head: [
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#0d1830' } },
-				{ tag: 'meta', attrs: { property: 'og:title', content: 'DataCore CLI' } },
+				{ tag: 'meta', attrs: { property: 'og:title', content: 'Piloteye Data CLI' } },
 				{
 					tag: 'meta',
 					attrs: {
 						property: 'og:description',
-						content: '安装 CLI 与 Agent Skills，从终端、脚本或 AI Agent 安全调用 DataCore 工作流',
+						content: '安装 CLI 与 Agent Skills，从终端、脚本或 AI Agent 安全调用 Piloteye Data 工作流',
 					},
 				},
 				{
@@ -43,12 +43,12 @@ export default defineConfig({
 				},
 				{ tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
-				{ tag: 'meta', attrs: { name: 'twitter:title', content: 'DataCore CLI' } },
+				{ tag: 'meta', attrs: { name: 'twitter:title', content: 'Piloteye Data CLI' } },
 				{
 					tag: 'meta',
 					attrs: {
 						name: 'twitter:description',
-						content: '安装 CLI 与 Agent Skills，从终端、脚本或 AI Agent 安全调用 DataCore 工作流',
+						content: '安装 CLI 与 Agent Skills，从终端、脚本或 AI Agent 安全调用 Piloteye Data 工作流',
 					},
 				},
 				{
@@ -64,17 +64,17 @@ export default defineConfig({
 					content: JSON.stringify({
 						'@context': 'https://schema.org',
 						'@type': 'SoftwareApplication',
-						name: 'DataCore CLI',
+						name: 'Piloteye Data CLI',
 						applicationCategory: 'DeveloperApplication',
 						operatingSystem: 'Windows, macOS, Linux',
-						softwareVersion: '0.7.0',
+						softwareVersion: '0.7.1',
 						url: 'https://datacore-cli.dp.cd.mba/',
-						codeRepository: 'https://github.com/dptech-yb/datacore-cli',
+						codeRepository: 'https://github.com/dptech-yb/Piloteye-cli',
 					}),
 				},
 			],
 			editLink: {
-				baseUrl: 'https://github.com/dptech-yb/datacore-cli/edit/main/site/',
+				baseUrl: 'https://github.com/dptech-yb/Piloteye-cli/edit/main/site/',
 			},
 			sidebar: [
 				{
@@ -108,13 +108,13 @@ export default defineConfig({
 					collapsed: false,
 					items: [
 						{
-							label: '打开 DataCore 平台 ↗',
-							link: 'https://datacore.dp.qifalab.cn/',
+							label: '打开 Piloteye Data 平台 ↗',
+							link: 'https://piloteyedata.dp.qifalab.cn/',
 							attrs: { target: '_blank', rel: 'noopener noreferrer' },
 						},
 						{
 							label: 'GitHub 仓库 ↗',
-							link: 'https://github.com/dptech-yb/datacore-cli',
+							link: 'https://github.com/dptech-yb/Piloteye-cli',
 							attrs: { target: '_blank', rel: 'noopener noreferrer' },
 						},
 					],

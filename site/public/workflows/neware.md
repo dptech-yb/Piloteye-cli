@@ -3,9 +3,9 @@
 从 v0.6.0 开始，已开放新威查询的平台支持按完整电池条码精确检索。条码保留大小写和前导零。普通登录不自动申请 `neware:read`，账号还需具备平台新威访问权限。
 
 ```bash
-datacore auth login --neware
-datacore neware channel --barcode "EXAMPLE-001" --json
-datacore skills read datacore-neware
+pd auth login --neware
+pd neware channel --barcode "EXAMPLE-001" --json
+pd skills read datacore-neware
 ```
 
 先检查 `ok`，再看 `data.status`。没有匹配记录也可以是一次成功的查询。
@@ -28,9 +28,9 @@ datacore skills read datacore-neware
 v0.7.0 起可查询运行中、已停止或已复用通道的历史测试。将 12345 换成上一步 `data.records` 中核对过的 `testId`。通道命令的 records 列出测试任务，下面的命令才返回测点。
 
 ```bash
-datacore neware records --test-id 12345 --all --json > records.json
-datacore neware records --test-id 12345 --limit 500 --json
-datacore neware records --test-id 12345 --cursor "上一次的nextCursor" --json
+pd neware records --test-id 12345 --all --json > records.json
+pd neware records --test-id 12345 --limit 500 --json
+pd neware records --test-id 12345 --cursor "上一次的nextCursor" --json
 ```
 
 - 默认每页 500 点，最多 2000 点。读取 `data.points`，按时间和序号排序。保存成功后将 `data.nextCursor` 传给下一页，直到 `hasMore` 为 false。末页游标可供下次增量查询。没有新点时保留原游标。

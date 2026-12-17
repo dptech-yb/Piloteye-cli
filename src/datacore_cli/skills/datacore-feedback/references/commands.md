@@ -1,17 +1,17 @@
 # Feedback commands
 
-Authenticate with `datacore auth login`. Use the platform selected by the user; never put a token on a command line.
+Authenticate with `piloteye-data auth login`. Use the platform selected by the user; never put a token on a command line.
 
 ```sh
-datacore feedback new --page /example
-datacore feedback new --image redacted.png --tool example-tool --project 7
-datacore feedback submit --json --file feedback.json --yes
-datacore feedback list --json
-datacore feedback show 0123456789abcdef0123456789abcdef --json
-datacore feedback comment 0123456789abcdef0123456789abcdef "The example should also cover empty input." --yes
-datacore feedback accept 0123456789abcdef0123456789abcdef --yes
-datacore feedback reopen 0123456789abcdef0123456789abcdef --message "The confirmed example still fails." --yes
-datacore feedback export 0123456789abcdef0123456789abcdef --output feedback-7.md
+piloteye-data feedback new --page /example
+piloteye-data feedback new --image redacted.png --tool example-tool --project 7
+piloteye-data feedback submit --json --file feedback.json --yes
+piloteye-data feedback list --json
+piloteye-data feedback show 0123456789abcdef0123456789abcdef --json
+piloteye-data feedback comment 0123456789abcdef0123456789abcdef "The example should also cover empty input." --yes
+piloteye-data feedback accept 0123456789abcdef0123456789abcdef --yes
+piloteye-data feedback reopen 0123456789abcdef0123456789abcdef --message "The confirmed example still fails." --yes
+piloteye-data feedback export 0123456789abcdef0123456789abcdef --output feedback-7.md
 ```
 
 Synthetic request shape (replace every example with the user's confirmed words):

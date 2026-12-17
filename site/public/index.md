@@ -1,8 +1,8 @@
-# DataCore CLI
+# Piloteye Data CLI
 
-DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
+Piloteye Data CLI 将平台能力提供给终端、自动化程序和 AI Agent。
 当前版本覆盖项目、实验、物质、预约、试剂、工具记录、新威通道查询与完整电导率预测迭代，
-并沿用当前登录用户的 DataCore 权限。
+并沿用当前登录用户的 Piloteye Data 权限。
 
 - 人类文档：https://datacore-cli.dp.cd.mba/
 - 命令清单：https://datacore-cli.dp.cd.mba/commands.json

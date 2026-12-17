@@ -1,6 +1,6 @@
-"""DataCore 统一命令引擎。
+"""Piloteye Data 统一命令引擎。
 
-终端 CLI 与 DataCore Agent 都调用本类；本类只认识稳定 HTTP API，不依赖 Agent、
+终端 CLI 与 Piloteye Data Agent 都调用本类；本类只认识稳定 HTTP API，不依赖 Agent、
 FastAPI 或前端页面。删除 Agent 不影响命令引擎和 Skills。
 """
 
@@ -67,7 +67,7 @@ class CommandEngine:
     def _require_confirmed(self, params: dict[str, Any], action: str) -> None:
         if not bool(params.get("confirmed") or params.get("yes")):
             raise DataCoreCliError(
-                f"{action}会改变 DataCore 或提交云端任务，尚未确认",
+                f"{action}会改变 Piloteye Data 或提交云端任务，尚未确认",
                 code="confirmation_required",
                 action="检查目标与参数后使用 --yes；Agent 必须先取得用户明确同意。",
             )
@@ -91,7 +91,7 @@ class CommandEngine:
         target = parse_target(raw)
         if target.round_id or target.experiment_id is None:
             raise DataCoreCliError(
-                "请选择 DataCore 实验，而不是单独的轮次编号",
+                "请选择 Piloteye Data 实验，而不是单独的轮次编号",
                 code="experiment_target_required",
                 action="先选择项目和实验，再查看该实验的电导探索记录。",
             )
@@ -133,7 +133,7 @@ class CommandEngine:
                 raise DataCoreCliError(
                     "这个实验还没有可以继续的电导探索记录",
                     code="conductivity_chain_not_found",
-                    action="先在 DataCore 电导页面创建或打开一条探索记录。",
+                    action="先在 Piloteye Data 电导页面创建或打开一条探索记录。",
                     details={"experimentId": target.experiment_id, "choices": []},
                 )
             if len(choices) > 1:
@@ -175,7 +175,7 @@ class CommandEngine:
             raise DataCoreCliError(
                 "所选探索记录中没有可用的目标轮次",
                 code="round_not_found",
-                action="返回 DataCore 页面选择另一轮，或使用普通实验链接重新发现。",
+                action="返回 Piloteye Data 页面选择另一轮，或使用普通实验链接重新发现。",
             )
         return target, str(match["roundRef"]), detail
 
@@ -553,7 +553,7 @@ class CommandEngine:
         target, _round_id, _chain = self.resolve_round(str(params.get("target") or ""))
         if target.chain_seq is None:
             raise DataCoreCliError(
-                "开下一轮需要 DataCore 实验页面中的探索记录",
+                "开下一轮需要 Piloteye Data 实验页面中的探索记录",
                 code="chain_target_required",
                 action="请提供实验页面链接；CLI 会自动发现可继续的探索记录。",
             )

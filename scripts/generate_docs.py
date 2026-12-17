@@ -133,10 +133,10 @@ def write_command_reference(commands: list[dict[str, Any]]) -> None:
     lines = [
         "---",
         "title: CLI 命令参考",
-        "description: 由当前 DataCore CLI 参数定义自动生成的命令与选项参考。",
+        "description: 由当前 Piloteye Data CLI 参数定义自动生成的命令与选项参考。",
         "---",
         "",
-        "> 本页由 CLI 参数定义自动生成。命令变更后，文档构建会同步更新并检查差异。",
+        "> 可将 `piloteye-data` 换成 `pd` 或 `pe data`，原有 `datacore` 脚本仍可用。",
         "",
     ]
     for command in commands:
@@ -144,7 +144,7 @@ def write_command_reference(commands: list[dict[str, Any]]) -> None:
             [
                 f"## `{command['command']}`",
                 "",
-                command["summary"] or "DataCore CLI 命令。",
+                command["summary"] or "Piloteye Data CLI 命令。",
                 "",
             ]
         )
@@ -172,7 +172,8 @@ def write_agent_surfaces(commands: list[dict[str, Any]]) -> None:
         json.dumps(
             {
                 "schemaVersion": "1",
-                "cli": "datacore",
+                "cli": "piloteye-data",
+                "aliases": ["pd", "pe data", "piloteye data", "datacore", "dc"],
                 "version": __version__,
                 "generatedFrom": "src/datacore_cli/main.py",
                 "commands": commands,
@@ -255,11 +256,11 @@ def write_agent_surfaces(commands: list[dict[str, Any]]) -> None:
         target.write_text(raw, encoding="utf-8")
         raw_pages.append((title, "/" + relative.as_posix(), raw))
 
-    index_text = """# DataCore CLI
+    index_text = """# Piloteye Data CLI
 
-DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
+Piloteye Data CLI 将平台能力提供给终端、自动化程序和 AI Agent。
 当前版本覆盖项目、实验、物质、预约、试剂、工具记录、新威通道查询与完整电导率预测迭代，
-并沿用当前登录用户的 DataCore 权限。
+并沿用当前登录用户的 Piloteye Data 权限。
 
 - 人类文档：https://datacore-cli.dp.cd.mba/
 - 命令清单：https://datacore-cli.dp.cd.mba/commands.json
@@ -272,9 +273,9 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
     (PUBLIC / "index.md").write_text(index_text, encoding="utf-8")
 
     llms = [
-        "# DataCore CLI",
+        "# Piloteye Data CLI",
         "",
-        "> DataCore 平台 CLI 与可安装 Agent Skills。统一开放普通用户平台能力。",
+        "> Piloteye Data 平台 CLI 与可安装 Agent Skills。统一开放普通用户平台能力。",
         "",
         "## Start here",
         "",
@@ -291,7 +292,7 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
         "",
         "- [commands.json](/commands.json)",
         "- [Agent Skills discovery](/.well-known/agent-skills/index.json)",
-        "- [DataCore Skill](/skills/datacore/SKILL.md)",
+        "- [Piloteye Data Skill](/skills/datacore/SKILL.md)",
         "- [Conductivity Skill](/skills/datacore-conductivity/SKILL.md)",
         "- [Feedback Skill](/skills/datacore-feedback/SKILL.md)",
         "- [Neware Skill](/skills/datacore-neware/SKILL.md)",
@@ -310,8 +311,8 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
     (PUBLIC / "agent.json").write_text(
         json.dumps(
             {
-                "name": "DataCore CLI",
-                "description": "DataCore CLI and installable Agent Skills",
+                "name": "Piloteye Data CLI",
+                "description": "Piloteye Data CLI and installable Agent Skills",
                 "documentation": "https://datacore-cli.dp.cd.mba/",
                 "llms": "https://datacore-cli.dp.cd.mba/llms.txt",
                 "commands": "https://datacore-cli.dp.cd.mba/commands.json",
@@ -334,7 +335,7 @@ DataCore CLI 将平台能力提供给终端、自动化程序和 AI Agent。
 
 
 def main() -> None:
-    commands = walk_commands(_parser(), ["datacore"], [])
+    commands = walk_commands(_parser("piloteye-data"), ["piloteye-data"], [])
     write_command_reference(commands)
     write_agent_surfaces(commands)
 

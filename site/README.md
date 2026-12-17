@@ -1,4 +1,4 @@
-# DataCore CLI documentation
+# Piloteye Data CLI documentation
 
 The public documentation is built with Astro Starlight and published through GitHub Pages.
 

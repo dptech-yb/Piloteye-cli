@@ -44,7 +44,7 @@ if [ -e "$INSTALL_ROOT" ]; then
       ;;
   esac
   if [ ! -f "$INSTALL_REAL/.datacore-cli-install" ] && [ ! -x "$INSTALL_REAL/venv/bin/datacore" ]; then
-    printf 'Refusing uninstall: %s is not a DataCore CLI installation.\n' "$INSTALL_REAL" >&2
+    printf 'Refusing uninstall: %s is not a Piloteye Data CLI installation.\n' "$INSTALL_REAL" >&2
     exit 1
   fi
 fi
@@ -106,15 +106,15 @@ PY
       rm -f "$LOGOUT_OUTPUT"
     fi
     "$CLI" skills uninstall --yes >/dev/null 2>&1 || {
-      printf '%s\n' "Warning: DataCore Skills could not be removed automatically." >&2
+      printf '%s\n' "Warning: Piloteye Data Skills could not be removed automatically." >&2
     }
   else
     "$CLI" skills uninstall --yes >/dev/null 2>&1 || {
-      printf '%s\n' "Warning: DataCore Skills could not be removed automatically." >&2
+      printf '%s\n' "Warning: Piloteye Data Skills could not be removed automatically." >&2
     }
   fi
 else
-  printf '%s\n' "Warning: no DataCore CLI was available to clean authorization and Skills." >&2
+  printf '%s\n' "Warning: no Piloteye Data CLI was available to clean authorization and Skills." >&2
 fi
 
 if [ "$KEEP_AUTHORIZATION" -eq 0 ] && [ -n "$CLI_PYTHON" ]; then
@@ -178,20 +178,22 @@ if [ -n "$INSTALL_REAL" ] && [ -f "$INSTALL_REAL/.datacore-cli-profile" ]; then
   PROFILE_MARKER="$(sed -n '1p' "$INSTALL_REAL/.datacore-cli-profile")"
 fi
 
-LAUNCHER="$BIN_DIR/datacore"
-if [ -L "$LAUNCHER" ]; then
-  LINK_TARGET="$(readlink "$LAUNCHER")"
-  case "$LINK_TARGET" in
-    "$INSTALL_ROOT/venv/bin/datacore"|"$INSTALL_REAL/venv/bin/datacore")
-      rm -f "$LAUNCHER"
-      ;;
-    *)
-      printf 'Warning: kept unrelated launcher %s -> %s.\n' "$LAUNCHER" "$LINK_TARGET" >&2
-      ;;
-  esac
-elif [ -e "$LAUNCHER" ]; then
-  printf 'Warning: kept non-symlink launcher %s.\n' "$LAUNCHER" >&2
-fi
+for name in piloteye-data pd pe piloteye datacore dc; do
+  LAUNCHER="$BIN_DIR/$name"
+  if [ -L "$LAUNCHER" ]; then
+    LINK_TARGET="$(readlink "$LAUNCHER")"
+    case "$LINK_TARGET" in
+      "$INSTALL_ROOT/venv/bin/$name"|"$INSTALL_REAL/venv/bin/$name")
+        rm -f "$LAUNCHER"
+        ;;
+      *)
+        printf 'Warning: kept unrelated launcher %s -> %s.\n' "$LAUNCHER" "$LINK_TARGET" >&2
+        ;;
+    esac
+  elif [ -e "$LAUNCHER" ]; then
+    printf 'Warning: kept non-symlink launcher %s.\n' "$LAUNCHER" >&2
+  fi
+done
 
 if [ -n "$INSTALL_REAL" ]; then
   rm -rf "$INSTALL_REAL"
@@ -239,18 +241,18 @@ rmdir "$(dirname "$SKILLS_DIR")" 2>/dev/null || true
 rmdir "$BIN_DIR" 2>/dev/null || true
 
 if [ "$KEEP_AUTHORIZATION" -eq 1 ]; then
-  printf '%s\n' "DataCore CLI and managed Skills were removed; device authorization was kept."
+  printf '%s\n' "Piloteye Data CLI and managed Skills were removed; device authorization was kept."
 elif [ "$PURGE_BACKUPS" -eq 1 ]; then
-  printf '%s\n' "DataCore CLI, managed Skills, backups, and the local device credential were removed."
+  printf '%s\n' "Piloteye Data CLI, managed Skills, backups, and the local device credential were removed."
 else
-  printf '%s\n' "DataCore CLI, managed Skills, and the local device credential were removed."
+  printf '%s\n' "Piloteye Data CLI, managed Skills, and the local device credential were removed."
   printf '%s\n' "Safety backups of user-modified Skills, if any, were kept."
 fi
 if [ "$REMOTE_REVOCATION_WARNING" -eq 1 ]; then
-  printf '%s\n' "Remote session revocation could not be confirmed; revoke this device in DataCore Personal Center if needed." >&2
+  printf '%s\n' "Remote session revocation could not be confirmed; revoke this device in Piloteye Data Personal Center if needed." >&2
 fi
 if [ "$LOCAL_CREDENTIAL_WARNING" -eq 1 ]; then
-  printf '%s\n' "The local macOS Keychain credential could not be removed; delete the DataCore CLI item in Keychain Access." >&2
+  printf '%s\n' "The local macOS Keychain credential could not be removed; delete the Piloteye Data CLI item in Keychain Access." >&2
 fi
 if [ "$KEEP_AUTHORIZATION" -eq 0 ] && [ -n "${DATACORE_TOKEN:-}" ]; then
   printf '%s\n' "DATACORE_TOKEN is still set in the environment; remove it from the environment or secret manager separately." >&2
