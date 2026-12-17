@@ -38,7 +38,7 @@ export default defineConfig({
 					tag: 'meta',
 					attrs: {
 						property: 'og:image',
-						content: 'https://datacore-cli.dp.cd.mba/og.png',
+						content: 'https://datacore-cli.dp.cd.mba/og.png?v=piloteye-data',
 					},
 				},
 				{ tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
@@ -55,7 +55,7 @@ export default defineConfig({
 					tag: 'meta',
 					attrs: {
 						name: 'twitter:image',
-						content: 'https://datacore-cli.dp.cd.mba/og.png',
+						content: 'https://datacore-cli.dp.cd.mba/og.png?v=piloteye-data',
 					},
 				},
 				{
