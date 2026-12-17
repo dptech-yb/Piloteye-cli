@@ -299,7 +299,7 @@ def _auth_login(
             raise DataCoreCliError(
                 "当前平台尚未开放 UniLab 查询授权",
                 code="unilab_unavailable",
-                action="请确认平台已升级后再授权。",
+                action="请管理员启用 unilab:read 后再运行 pd login --unilab。",
             )
         if neware and response.status_code == 400 and "neware:read" in response.text:
             raise DataCoreCliError(

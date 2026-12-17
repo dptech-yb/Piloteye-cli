@@ -71,7 +71,7 @@ header.header {
 	}
 
 	header.header .social-icons a:first-child::after {
-		content: 'DataCore 平台';
+		content: 'Piloteye Data';
 		font-size: 0.7rem;
 		font-weight: 720;
 		white-space: nowrap;

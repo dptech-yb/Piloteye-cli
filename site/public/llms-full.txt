@@ -110,6 +110,12 @@ CLI 不创建第二套账号，也不拥有独立的数据权限。项目、实�
 
 v0.5.0 登录会申请反馈读取与写入权限。如果旧平台明确拒绝的只有新增反馈权限，CLI 会仅重试一次，保留其他命令原有的授权范围，并提示平台升级后重新登录申请反馈权限。其他鉴权错误不会因此重试或绕过；已有凭据不会自动扩权。
 
+### 查询 UniLab CSV 和新威数据
+
+在 Piloteye Data CLI v0.8.0 及以上版本，执行 `pd login --unilab` 申请 UniLab 只读授权。需要同时查询新威时，执行 `pd login --unilab --neware`。重新登录会替换当前设备的凭据，升级软件本身不会新增权限。
+
+在 [UniLab 回传表格](../../workflows/unilab/) 里按接收日期、设备和文件名查找 CSV。文件可以在绑定实验前到达。若提示 `unilab_unavailable`，请先确认目标站点是否支持该授权。
+
 ## 2. 凭据如何保存
 
 - 交互式登录默认把可撤销的短期授权保存到操作系统 Keychain；
@@ -177,7 +183,7 @@ Piloteye Data CLI 需要 Python 3.10 或更高版本。安装程序只写入当�
 | 脚本与 Agent | `piloteye-data --json project list` |
 | 兼容入口 | `datacore project list`、`dc project list` |
 
-原 DataCore CLI 用户可以继续使用 `datacore`。所有入口共享登录、权限、环境变量、Skills 和输出格式。旧版用户在 macOS 或 Linux 上请重新运行一键安装脚本以创建新命令，可加 `--no-setup` 保留授权并跳过登录。旧脚本和 `DATACORE_*` 配置无需修改。
+旧版命令 `datacore` 仍可使用。所有入口共享登录、权限、环境变量、Skills 和输出格式。旧版用户在 macOS 或 Linux 上请重新运行一键安装脚本以创建新命令，可加 `--no-setup` 保留授权并跳过登录。旧脚本和 `DATACORE_*` 配置无需修改。
 
 如果机器上已有同名工具（例如系统计算器 `dc`），请使用 `piloteye-data`。一键安装会保留原有命令。手动安装 wheel 时请使用独立虚拟环境，新安装选 `piloteye_data`，升级旧包选 `datacore_cli`。两个包提供相同功能，同一环境只装一个。
 
@@ -2049,7 +2055,7 @@ Source: /workflows/unilab.md
 
 # 回溯 UniLab 已回传的 CSV
 
-在网页「从 Uni-Lab 导入数据」里能看到的回传 CSV，可以用 CLI 直接读表。查询不会触发实验导入、消耗上传记录或控制设备。
+Piloteye Data 网页里「从 UniLab 选择已上传 CSV」能看到的文件，在关联到实验前就能用 CLI 查询。查询不会触发实验导入、消耗上传记录或控制设备。
 
 ## 1. 授权和查找文件
 
