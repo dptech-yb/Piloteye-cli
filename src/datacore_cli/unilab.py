@@ -190,7 +190,9 @@ def read_unilab(transport: DataCoreTransport, command: str, params: dict[str, An
         return _rows(transport, uid, offset, limit, bool(params.get("all")))
     except DataCoreCliError as exc:
         if exc.code in {"authentication_required", "insufficient_scope"}:
-            exc.action = "运行 datacore auth login --unilab 授权。如同时使用新威，请加 --neware。"
+            exc.action = (
+                "运行 piloteye-data auth login --unilab 授权。如同时使用新威，请加 --neware。"
+            )
         elif exc.code == "cli_route_not_allowed":
             exc.action = "当前平台尚未开放 UniLab CLI 接口，请联系管理员升级。"
         elif exc.code == "file_gone":

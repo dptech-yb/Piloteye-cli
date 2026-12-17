@@ -23,7 +23,7 @@ def parse_target(value: str) -> ConductivityTarget:
         if raw.lower().startswith("round"):
             return ConductivityTarget(raw=raw, round_id=raw)
         raise DataCoreCliError(
-            "目标需使用 DataCore 电导页面链接或 round 编号",
+            "目标需使用 Piloteye Data 电导页面链接或 round 编号",
             code="invalid_target",
         )
     parsed = urlparse(raw)
@@ -50,7 +50,7 @@ def parse_target(value: str) -> ConductivityTarget:
         raise DataCoreCliError("页面链接只包含轮次、没有探索记录", code="invalid_target")
     if chain_seq is None and experiment_id is None:
         raise DataCoreCliError(
-            "请提供 DataCore 电导实验页面链接或 round 编号",
+            "请提供 Piloteye Data 电导实验页面链接或 round 编号",
             code="invalid_target",
         )
     return ConductivityTarget(

@@ -1,6 +1,6 @@
 # 电导率预测迭代
 
-电导专业工作流覆盖 DataCore 大装置电导率预测迭代。CLI 按“项目 → 实验 → 探索记录 → 轮次”定位工作；用户不需要识别内部链路或轮次参数。
+电导专业工作流覆盖 Piloteye Data 大装置电导率预测迭代。CLI 按“项目 → 实验 → 探索记录 → 轮次”定位工作；用户不需要识别内部链路或轮次参数。
 
 | 当前阶段 | 常用命令 | 是否写入 |
 | --- | --- | --- |
@@ -13,10 +13,10 @@
 ## 1. 查看当前状态
 
 ```bash
-datacore --json project list
-datacore --json experiment list --project-id 17
-datacore --json conductivity list 48
-datacore --json conductivity status "<轮次页面链接>"
+pd --json project list
+pd --json experiment list --project-id 17
+pd --json conductivity list 48
+pd --json conductivity status "<轮次页面链接>"
 ```
 
 `conductivity list` 返回实验中的探索名称、轮次标签、状态和可执行动作。选定轮次后，以服务端返回的 `nextAction` 为准，不根据页面位置或本地记录猜测下一步。
@@ -24,17 +24,17 @@ datacore --json conductivity status "<轮次页面链接>"
 ## 2. 生成并导出本轮推荐
 
 ```bash
-datacore conductivity recommend "<轮次页面链接>" --wait --yes
-datacore conductivity export "<轮次页面链接>" --format unilab --output task.xls
+pd conductivity recommend "<轮次页面链接>" --wait --yes
+pd conductivity export "<轮次页面链接>" --format unilab --output task.xls
 ```
 
-推荐计算使用当前用户在 DataCore 中保存的 Bohrium 凭据和项目号。CLI 不接受命令行 AccessKey，也不会退回平台自带凭据。
+推荐计算使用当前用户在 Piloteye Data 中保存的 Bohrium 凭据和项目号。CLI 不接受命令行 AccessKey，也不会退回平台自带凭据。
 
 ## 3. 校验并上传实测结果
 
 ```bash
-datacore conductivity validate "<轮次页面链接>" measured.csv
-datacore conductivity upload "<轮次页面链接>" measured.csv --yes
+pd conductivity validate "<轮次页面链接>" measured.csv
+pd conductivity upload "<轮次页面链接>" measured.csv --yes
 ```
 
 `validate` 只读；`upload` 会在服务端再次校验，并按推荐编号把 UniLab 回传值与本轮推荐配方关联。默认顺便合并训练数据，只有明确需要时才使用 `--no-merge`。
@@ -42,13 +42,13 @@ datacore conductivity upload "<轮次页面链接>" measured.csv --yes
 ## 4. 五折训练
 
 ```bash
-datacore conductivity train "<轮次页面链接>" --wait --yes
+pd conductivity train "<轮次页面链接>" --wait --yes
 ```
 
 状态查询会分别显示五折。若某一折失败，只重试未完成的折：
 
 ```bash
-datacore conductivity retry-fold "<轮次页面链接>" --fold 3 --yes
+pd conductivity retry-fold "<轮次页面链接>" --fold 3 --yes
 ```
 
 服务端保留已经完成的折，不重复提交。
@@ -56,9 +56,9 @@ datacore conductivity retry-fold "<轮次页面链接>" --fold 3 --yes
 ## 5. 比较、决策和下一轮
 
 ```bash
-datacore conductivity compare "<轮次页面链接>"
-datacore conductivity decide "<轮次页面链接>" continue --reason "继续优化" --yes
-datacore conductivity next "<轮次页面链接>" --yes
+pd conductivity compare "<轮次页面链接>"
+pd conductivity decide "<轮次页面链接>" continue --reason "继续优化" --yes
+pd conductivity next "<轮次页面链接>" --yes
 ```
 
 `next` 使用链路尾部冻结的配置，不接受 Agent 临时生成的实验参数。

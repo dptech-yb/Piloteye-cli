@@ -3,14 +3,14 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "datacore-cli"
+name = "piloteye-data"
 version = "0.8.0"
-description = "DataCore platform CLI and installable Agent Skills"
+description = "Piloteye Data CLI and installable Agent Skills"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 authors = [{ name = "DP Technology" }]
-keywords = ["datacore", "laboratory", "conductivity", "cli", "agent", "skills"]
+keywords = ["piloteye", "datacore", "laboratory", "conductivity", "cli", "agent", "skills"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Programming Language :: Python :: 3",
@@ -33,12 +33,17 @@ dev = [
 ]
 
 [project.scripts]
+pe = "datacore_cli.main:suite_main"
+piloteye = "datacore_cli.main:suite_main"
+pd = "datacore_cli.main:main"
+piloteye-data = "datacore_cli.main:main"
 datacore = "datacore_cli.main:main"
+dc = "datacore_cli.main:main"
 
 [project.urls]
 Documentation = "https://datacore-cli.dp.cd.mba"
-Repository = "https://github.com/dptech-yb/datacore-cli"
-Issues = "https://github.com/dptech-yb/datacore-cli/issues"
+Repository = "https://github.com/dptech-yb/Piloteye-cli"
+Issues = "https://github.com/dptech-yb/Piloteye-cli/issues"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

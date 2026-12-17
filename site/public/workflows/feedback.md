@@ -1,12 +1,12 @@
 # 反馈与需求澄清
 
-从 v0.5.0 开始，CLI 提供反馈入口和 `datacore-feedback` Skill。平台必须先开放反馈中心，Token 需要 `feedback:read`、`feedback:write`。旧 Token 不会自动扩权，遇到权限提示时运行 `datacore auth login` 重新授权。
+从 v0.5.0 开始，CLI 提供反馈入口和 `datacore-feedback` Skill。平台必须先开放反馈中心，Token 需要 `feedback:read`、`feedback:write`。旧 Token 不会自动扩权，遇到权限提示时运行 `pd auth login` 重新授权。
 
 ## 在终端澄清
 
 ```sh
-datacore feedback new
-datacore feedback new --image redacted.png --page /example --tool example-tool --project 7
+pd feedback new
+pd feedback new --image redacted.png --page /example --tool example-tool --project 7
 ```
 
 平台 AI 会按统一清单询问：改哪里、当前行为、期望行为、一个具体例子、谁用和频率、紧急程度与影响。最后会展示摘要、草案和可见范围，确认后才提交。AI 暂不可用时可继续手工填写清单。`new` 需要交互终端；Agent 和脚本使用结构化提交。
@@ -15,11 +15,11 @@ datacore feedback new --image redacted.png --page /example --tool example-tool -
 
 ## Agent 结构化提交
 
-安装或更新 CLI 后运行 `datacore skills install --force`。让 Agent 阅读 `datacore-feedback`，先用大白话澄清需求，再复述给你确认。它应只发送你同意的内容。
+安装或更新 CLI 后运行 `pd skills install --force`。让 Agent 阅读 `datacore-feedback`，先用大白话澄清需求，再复述给你确认。它应只发送你同意的内容。
 
 ```sh
-datacore skills read datacore-feedback
-datacore feedback submit --json --file feedback.json --yes
+pd skills read datacore-feedback
+pd feedback submit --json --file feedback.json --yes
 ```
 
 JSON 使用 `message`、`context`、`answers`，可加 `summary`、`plan`、`conversation`、`public`。`answers` 的键为 `location`、`current`、`expected`、`example`、`audience`、`impact`；见 [Skill 请求示例](/skills/datacore-feedback/references/commands.md)。`--file -` 从标准输入读取 JSON。
@@ -29,12 +29,12 @@ JSON 使用 `message`、`context`、`answers`，可加 `summary`、`plan`、`con
 ## 跟进和验收
 
 ```sh
-datacore feedback list --json
-datacore feedback show 0123456789abcdef0123456789abcdef --json
-datacore feedback comment 0123456789abcdef0123456789abcdef "补充：空输入也需要相同提示。" --yes
-datacore feedback accept 0123456789abcdef0123456789abcdef --yes
-datacore feedback reopen 0123456789abcdef0123456789abcdef --message "确认的例子仍未通过。" --yes
-datacore feedback export 0123456789abcdef0123456789abcdef --output feedback-7.md
+pd feedback list --json
+pd feedback show 0123456789abcdef0123456789abcdef --json
+pd feedback comment 0123456789abcdef0123456789abcdef "补充：空输入也需要相同提示。" --yes
+pd feedback accept 0123456789abcdef0123456789abcdef --yes
+pd feedback reopen 0123456789abcdef0123456789abcdef --message "确认的例子仍未通过。" --yes
+pd feedback export 0123456789abcdef0123456789abcdef --output feedback-7.md
 ```
 
 `--view public` 查看公开反馈，`--view all` 仅超管可用。只有本人或超管可以在待验收时确认解决或重新打开。所有写操作都需明确确认；普通管理员不能因此读到其他人的私有反馈。

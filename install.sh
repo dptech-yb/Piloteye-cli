@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-REPO="dptech-yb/datacore-cli"
+REPO="dptech-yb/Piloteye-cli"
 INSTALL_ROOT="${DATACORE_INSTALL_ROOT:-$HOME/.local/share/datacore-cli}"
 BIN_DIR="${DATACORE_BIN_DIR:-$HOME/.local/bin}"
 VERSION="${DATACORE_VERSION:-latest}"
@@ -33,7 +33,7 @@ if [ "$UNINSTALL" -eq 1 ]; then
     exec sh "$INSTALL_ROOT/uninstall.sh"
   fi
   if [ ! -e "$INSTALL_ROOT" ]; then
-    printf '%s\n' "DataCore CLI is not installed."
+    printf '%s\n' "Piloteye Data CLI is not installed."
     exit 0
   fi
   INSTALL_REAL="$(cd "$INSTALL_ROOT" 2>/dev/null && pwd -P)" || {
@@ -48,18 +48,23 @@ if [ "$UNINSTALL" -eq 1 ]; then
       ;;
   esac
   if [ ! -f "$INSTALL_REAL/.datacore-cli-install" ] && [ ! -x "$INSTALL_REAL/venv/bin/datacore" ]; then
-    printf 'Refusing uninstall: %s is not a DataCore CLI installation.\n' "$INSTALL_REAL" >&2
+    printf 'Refusing uninstall: %s is not a Piloteye Data CLI installation.\n' "$INSTALL_REAL" >&2
     exit 1
   fi
   if [ -x "$INSTALL_REAL/venv/bin/datacore" ]; then
     "$INSTALL_REAL/venv/bin/datacore" auth logout >/dev/null 2>&1 || true
     "$INSTALL_REAL/venv/bin/datacore" skills uninstall --yes >/dev/null 2>&1 || {
-      printf '%s\n' "Warning: DataCore Skills could not be removed automatically." >&2
+      printf '%s\n' "Warning: Piloteye Data Skills could not be removed automatically." >&2
     }
   fi
-  [ ! -L "$BIN_DIR/datacore" ] || rm -f "$BIN_DIR/datacore"
+  for name in piloteye-data pd pe piloteye datacore dc; do
+    link="$BIN_DIR/$name"
+    if [ -L "$link" ] && [ "$(readlink "$link")" = "$INSTALL_ROOT/venv/bin/$name" ]; then
+      rm -f "$link"
+    fi
+  done
   rm -rf "$INSTALL_REAL"
-  printf '%s\n' "DataCore CLI and DataCore Skills were removed."
+  printf '%s\n' "Piloteye Data CLI and Piloteye Data Skills were removed."
   exit 0
 fi
 
@@ -93,19 +98,28 @@ case "$VERSION" in
 esac
 [ -n "$PACKAGE_VERSION" ] || { printf '%s\n' "Unable to resolve release version." >&2; exit 1; }
 
-WHEEL="datacore_cli-${PACKAGE_VERSION}-py3-none-any.whl"
+WHEEL="piloteye_data-${PACKAGE_VERSION}-py3-none-any.whl"
+LEGACY_WHEEL="datacore_cli-${PACKAGE_VERSION}-py3-none-any.whl"
 UNINSTALLER="uninstall.sh"
 BASE="${DATACORE_RELEASE_BASE:-https://github.com/$REPO/releases/download/$VERSION}"
 TMP="$(mktemp -d 2>/dev/null || mktemp -d -t datacore-cli)"
 trap 'rm -rf "$TMP"' EXIT HUP INT TERM
 
-printf 'Downloading DataCore CLI %s...\n' "$VERSION"
-curl -fL --retry 3 --retry-connrefused --retry-delay 1 -o "$TMP/$WHEEL" "$BASE/$WHEEL"
+printf 'Downloading Piloteye Data CLI %s...\n' "$VERSION"
 curl -fL --retry 3 --retry-connrefused --retry-delay 1 -o "$TMP/SHA256SUMS" "$BASE/SHA256SUMS"
 curl -fL --retry 3 --retry-connrefused --retry-delay 1 -o "$TMP/$UNINSTALLER" "$BASE/$UNINSTALLER"
 
+# Retain the original pip distribution in existing environments. Old tags
+# only shipped the datacore_cli wheel.
+if ! awk -v f="$WHEEL" '$2 == f || $2 == "*" f {found=1} END {exit !found}' "$TMP/SHA256SUMS"; then
+  WHEEL="$LEGACY_WHEEL"
+elif [ -x "$INSTALL_ROOT/venv/bin/python" ] &&
+  "$INSTALL_ROOT/venv/bin/python" -c 'from importlib.metadata import version; version("datacore-cli")' 2>/dev/null; then
+  WHEEL="$LEGACY_WHEEL"
+fi
 EXPECTED="$(awk -v file="$WHEEL" '$2 == file || $2 == "*" file {print $1}' "$TMP/SHA256SUMS" | head -n 1)"
 [ -n "$EXPECTED" ] || { printf '%s\n' "Release checksum entry is missing." >&2; exit 1; }
+curl -fL --retry 3 --retry-connrefused --retry-delay 1 -o "$TMP/$WHEEL" "$BASE/$WHEEL"
 if command -v sha256sum >/dev/null 2>&1; then
   ACTUAL="$(sha256sum "$TMP/$WHEEL" | awk '{print $1}')"
 else
@@ -131,7 +145,19 @@ fi
 printf '%s\n' "$PACKAGE_VERSION" > "$INSTALL_ROOT/.datacore-cli-install"
 cp "$TMP/$UNINSTALLER" "$INSTALL_ROOT/uninstall.sh"
 chmod 755 "$INSTALL_ROOT/uninstall.sh"
-ln -sf "$INSTALL_ROOT/venv/bin/datacore" "$BIN_DIR/datacore"
+for name in piloteye-data pd pe piloteye datacore dc; do
+  target="$INSTALL_ROOT/venv/bin/$name"
+  link="$BIN_DIR/$name"
+  [ -x "$target" ] || continue
+  if [ -L "$link" ] && [ "$(readlink "$link")" = "$target" ]; then
+    continue
+  fi
+  if [ -e "$link" ] || [ -L "$link" ] || command -v "$name" >/dev/null 2>&1; then
+    printf 'Kept existing command %s. Use %s instead.\n' "$name" "$target" >&2
+    continue
+  fi
+  ln -s "$target" "$link"
+done
 
 case ":$PATH:" in
   *":$BIN_DIR:"*) ;;
@@ -151,15 +177,15 @@ case ":$PATH:" in
     ;;
 esac
 
-printf 'Installed DataCore CLI %s.\n' "$PACKAGE_VERSION"
+printf 'Installed Piloteye Data CLI %s.\n' "$PACKAGE_VERSION"
 
 if [ "$RUN_SETUP" -eq 1 ]; then
   if [ "$ALLOW_FILE_CREDENTIAL" -eq 1 ]; then
-    "$BIN_DIR/datacore" setup --allow-file-credential
+    "$INSTALL_ROOT/venv/bin/datacore" setup --allow-file-credential
   else
-    "$BIN_DIR/datacore" setup
+    "$INSTALL_ROOT/venv/bin/datacore" setup
   fi
 else
-  "$BIN_DIR/datacore" skills install --force
+  "$INSTALL_ROOT/venv/bin/datacore" skills install --force
   printf '%s\n' "Run 'datacore setup' to authorize this device."
 fi

@@ -1,4 +1,4 @@
-"""DataCore CLI public client package."""
+"""Piloteye Data CLI public client package."""
 
 from .engine import CommandEngine
 

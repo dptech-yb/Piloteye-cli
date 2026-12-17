@@ -26,7 +26,7 @@ from .skill_install import install_skills, skills_status, uninstall_skills
 from .transport import DataCoreTransport
 
 DEFAULT_BASE_URL = "https://datacore.dp.qifalab.cn"
-RELEASE_REPOSITORY = "dptech-yb/datacore-cli"
+RELEASE_REPOSITORY = "dptech-yb/Piloteye-cli"
 STANDARD_SCOPES = [
     "platform:read",
     "projects:read",
@@ -78,13 +78,25 @@ def _configure_console() -> None:
                 pass
 
 
-def _version() -> str:
+def _distribution() -> str:
+    # Pre-rename updaters install the compatibility wheel in place. Never let
+    # two pip distributions claim the same package files in a managed venv.
     try:
-        return importlib.metadata.version("datacore-cli")
+        importlib.metadata.version("piloteye-data")
     except importlib.metadata.PackageNotFoundError:
-        from . import __version__
+        try:
+            importlib.metadata.version("datacore-cli")
+        except importlib.metadata.PackageNotFoundError:
+            pass
+        else:
+            return "datacore-cli"
+    return "piloteye-data"
 
-        return __version__
+
+def _version() -> str:
+    from . import __version__
+
+    return __version__
 
 
 def _print(value: dict[str, Any], *, as_json: bool) -> None:
@@ -124,13 +136,13 @@ def _install_skills(
         raise DataCoreCliError(
             str(exc),
             code="invalid_agent",
-            action="使用 datacore skills install --help 查看支持的 Agent。",
+            action="使用 piloteye-data skills install --help 查看支持的 Agent。",
         ) from exc
     warnings = data.pop("warnings")
     return {
         "ok": True,
         "command": "skills.install",
-        "summary": f"已同步 {len(names)} 个通用 DataCore Skills",
+        "summary": f"已同步 {len(names)} 个通用 Piloteye Data Skills",
         "data": data,
         "artifacts": [],
         "warnings": [
@@ -146,7 +158,7 @@ def _upgrade_from_release(target_version: str) -> dict[str, str]:
         raise DataCoreCliError(
             f"版本号格式无效：{target_version}",
             code="invalid_version",
-            action="使用类似 datacore update --version 0.4.0 的版本号。",
+            action="使用类似 piloteye-data update --version 0.4.0 的版本号。",
         )
 
     release_root = f"https://github.com/{RELEASE_REPOSITORY}/releases"
@@ -161,7 +173,7 @@ def _upgrade_from_release(target_version: str) -> dict[str, str]:
         with httpx.Client(
             follow_redirects=True,
             timeout=60.0,
-            headers={"User-Agent": f"datacore-cli/{_version()}"},
+            headers={"User-Agent": f"piloteye-data/{_version()}"},
         ) as client:
             if not requested:
                 release = client.get(
@@ -172,17 +184,17 @@ def _upgrade_from_release(target_version: str) -> dict[str, str]:
                     latest_tag = release.json().get("tag_name")
                 except (AttributeError, ValueError) as exc:
                     raise DataCoreCliError(
-                        "无法识别最新 DataCore CLI 版本",
+                        "无法识别最新 Piloteye Data CLI 版本",
                         code="release_version_missing",
-                        action="稍后重试，或使用 datacore update --version X.Y.Z。",
+                        action="稍后重试，或使用 piloteye-data update --version X.Y.Z。",
                     ) from exc
                 if not isinstance(latest_tag, str) or not re.fullmatch(
                     r"v\d+\.\d+\.\d+(?:[A-Za-z0-9._-]*)", latest_tag
                 ):
                     raise DataCoreCliError(
-                        "无法识别最新 DataCore CLI 版本",
+                        "无法识别最新 Piloteye Data CLI 版本",
                         code="release_version_missing",
-                        action="稍后重试，或使用 datacore update --version X.Y.Z。",
+                        action="稍后重试，或使用 piloteye-data update --version X.Y.Z。",
                     )
                 tag = latest_tag
                 requested = tag.removeprefix("v")
@@ -191,7 +203,8 @@ def _upgrade_from_release(target_version: str) -> dict[str, str]:
             checksums = client.get(f"{asset_root}/SHA256SUMS")
             checksums.raise_for_status()
 
-            wheel_name = f"datacore_cli-{requested}-py3-none-any.whl"
+            prefix = _distribution().replace("-", "_")
+            wheel_name = f"{prefix}-{requested}-py3-none-any.whl"
             expected = ""
             for line in checksums.text.splitlines():
                 parts = line.strip().split()
@@ -211,7 +224,7 @@ def _upgrade_from_release(target_version: str) -> dict[str, str]:
         raise
     except httpx.HTTPError as exc:
         raise DataCoreCliError(
-            "下载 DataCore CLI Release 失败",
+            "下载 Piloteye Data CLI Release 失败",
             code="update_download_failed",
             action="检查网络后重试，或重新运行官网的一键安装命令。",
         ) from exc
@@ -219,7 +232,7 @@ def _upgrade_from_release(target_version: str) -> dict[str, str]:
     actual = hashlib.sha256(wheel.content).hexdigest()
     if actual != expected:
         raise DataCoreCliError(
-            "DataCore CLI Release 的 SHA256 校验失败",
+            "Piloteye Data CLI Release 的 SHA256 校验失败",
             code="release_checksum_mismatch",
             action="已拒绝安装；请稍后重试并确认网络中间设备未替换下载内容。",
         )
@@ -265,7 +278,7 @@ def _auth_login(
     if unilab:
         scopes.append("unilab:read")
     body = {
-        "clientName": "DataCore CLI",
+        "clientName": "Piloteye Data CLI",
         "deviceName": socket.gethostname(),
         "platform": f"{platform.system()} {platform.release()}",
         "scopes": scopes,
@@ -280,7 +293,7 @@ def _auth_login(
             response = client.post(f"{base_url.rstrip('/')}/api/cli-auth/device/start", json=body)
             authorization_warnings.append(
                 "当前平台尚不支持反馈权限，已保留其他命令的原有授权；"
-                "平台升级后运行 datacore auth login 重新申请反馈权限。"
+                "平台升级后运行 piloteye-data auth login 重新申请反馈权限。"
             )
         if unilab and response.status_code == 400 and "unilab:read" in response.text:
             raise DataCoreCliError(
@@ -297,7 +310,7 @@ def _auth_login(
         response.raise_for_status()
         data = response.json()
         if not as_json:
-            print(f"请在浏览器确认 DataCore 授权：{data['verificationUri']}")
+            print(f"请在浏览器确认 Piloteye Data 授权：{data['verificationUri']}")
             print(f"设备码：{data['userCode']}")
         if not no_browser:
             webbrowser.open(str(data["verificationUri"]))
@@ -327,7 +340,7 @@ def _auth_login(
                 result = {
                     "ok": True,
                     "command": "auth.login",
-                    "summary": "DataCore CLI 登录成功",
+                    "summary": "Piloteye Data CLI 登录成功",
                     "data": {"baseUrl": base_url, "storage": storage},
                     "artifacts": [],
                     "warnings": authorization_warnings
@@ -367,7 +380,7 @@ def _auth_login_with_install_token(
         raise DataCoreCliError(
             "标准输入中的 Agent 安装 Token 格式不正确",
             code="invalid_install_token",
-            action="在 DataCore /cli 页面重新生成一次性安装 Token。",
+            action="在 Piloteye Data /cli 页面重新生成一次性安装 Token。",
         )
     body = {
         "installToken": install_token,
@@ -389,7 +402,7 @@ def _auth_login_with_install_token(
                 str(detail.get("message") or "Agent 安装 Token 无效或已失效"),
                 code=str(detail.get("code") or "invalid_install_token"),
                 status_code=response.status_code,
-                action="在 DataCore /cli 页面重新生成一次性安装 Token。",
+                action="在 Piloteye Data /cli 页面重新生成一次性安装 Token。",
             )
         formal_token = str(response.json().get("token") or "")
         if not formal_token.startswith("dc_cli_"):
@@ -423,7 +436,7 @@ def _auth_login_with_install_token(
     result = {
         "ok": True,
         "command": "auth.login",
-        "summary": "DataCore Agent 授权安装成功",
+        "summary": "Piloteye Data Agent 授权安装成功",
         "data": {"baseUrl": base_url, "storage": storage},
         "artifacts": [],
         "warnings": (
@@ -434,8 +447,12 @@ def _auth_login_with_install_token(
     return 0
 
 
-def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="datacore", description="DataCore CLI")
+def _parser(prog: str = "pd") -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog=prog,
+        description="Piloteye Data CLI",
+        epilog="等价入口：pd、pe data、piloteye data、piloteye-data、datacore、dc",
+    )
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--json", action="store_true", dest="as_json")
     parser.add_argument("--request-id", default="", help="为本次调用指定可追踪请求 ID")
@@ -443,7 +460,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {_version()}")
     sub = parser.add_subparsers(dest="group", required=True)
 
-    setup = sub.add_parser("setup", help="安装 Skills 并登录 DataCore")
+    setup = sub.add_parser("setup", help="安装 Skills 并登录 Piloteye Data")
     setup.add_argument("--no-browser", action="store_true")
     setup.add_argument("--install-token-stdin", action="store_true")
     setup.add_argument("--allow-file-credential", action="store_true")
@@ -478,7 +495,17 @@ def _parser() -> argparse.ArgumentParser:
     auth_sub.add_parser("logout", help="撤销当前设备授权")
     auth_sub.add_parser("status", help="查看当前登录身份与授权状态")
 
-    skills = sub.add_parser("skills", help="安装或查看 DataCore Skills")
+    sub.add_parser(
+        "login", parents=[login], add_help=False, help="登录（auth login）"
+    ).set_defaults(group="auth", auth_command="login")
+    sub.add_parser("whoami", help="查看当前身份（auth status）").set_defaults(
+        group="auth", auth_command="status"
+    )
+    sub.add_parser("logout", help="退出登录（auth logout）").set_defaults(
+        group="auth", auth_command="logout"
+    )
+
+    skills = sub.add_parser("skills", help="安装或查看 Piloteye Data Skills")
     skills_sub = skills.add_subparsers(dest="skills_command", required=True)
     install = skills_sub.add_parser("install", help="将内置 Skills 同步到通用 Agent 目录")
     install.add_argument("--force", action="store_true")
@@ -497,7 +524,7 @@ def _parser() -> argparse.ArgumentParser:
     skills_sub.add_parser("list", help="列出 CLI 自带的 Skills")
     read_skill = skills_sub.add_parser("read", help="读取一个内置 Skill 的完整说明")
     read_skill.add_argument("name", help="Skill 名称")
-    remove_skills = skills_sub.add_parser("uninstall", help="移除 DataCore Skills")
+    remove_skills = skills_sub.add_parser("uninstall", help="移除 Piloteye Data Skills")
     remove_skills.add_argument("--yes", action="store_true")
 
     sub.add_parser("quota", help="查看今日自动化额度")
@@ -665,7 +692,7 @@ def _parser() -> argparse.ArgumentParser:
     conductivity = sub.add_parser("conductivity", help="电导完整工作流")
     csub = conductivity.add_subparsers(dest="conductivity_command", required=True)
     conductivity_list = csub.add_parser("list", help="列出实验中的探索记录和轮次")
-    conductivity_list.add_argument("experiment", help="实验 ID 或 DataCore 实验页面链接")
+    conductivity_list.add_argument("experiment", help="实验 ID 或 Piloteye Data 实验页面链接")
     conductivity_help = {
         "status": "查看轮次状态与下一步动作",
         "recommend": "提交本轮推荐配方计算",
@@ -707,9 +734,30 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def _program_name(allowed: tuple[str, ...]) -> str:
+    name = Path(sys.argv[0]).stem.lower()
+    return name if name in allowed else allowed[0]
+
+
+def suite_main(argv: list[str] | None = None) -> int:
+    """Dispatch only registered Piloteye modules. Data parses its own arguments."""
     _configure_console()
-    args = _parser().parse_args(argv)
+    prog = _program_name(("pe", "piloteye"))
+    args = sys.argv[1:] if argv is None else argv
+    if args and args[0] == "data":
+        return main(args[1:] or ["--help"], prog=f"{prog} data")
+    parser = argparse.ArgumentParser(prog=prog, description="Piloteye CLI")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {_version()}")
+    parser.add_argument("module", choices=["data"], help="Piloteye Data 数据中台")
+    parser.epilog = f"示例：{prog} data login、{prog} data --json project list"
+    parser.parse_args(args or ["--help"])
+    return 0
+
+
+def main(argv: list[str] | None = None, *, prog: str | None = None) -> int:
+    _configure_console()
+    prog = prog or _program_name(("pd", "piloteye-data", "datacore", "dc"))
+    args = _parser(prog).parse_args(argv)
     base_url = args.base_url.rstrip("/")
     try:
         if args.group == "update":
@@ -724,13 +772,13 @@ def main(argv: list[str] | None = None) -> int:
                 raise DataCoreCliError(
                     "CLI 已升级，但 Skills 同步失败",
                     code="skill_update_failed",
-                    action="运行 datacore skills install --force；仍失败时运行 datacore doctor。",
+                    action="请运行 piloteye-data skills install --force 重试。",
                 )
             _print(
                 {
                     "ok": True,
                     "command": "update",
-                    "summary": "DataCore CLI 与 Skills 已更新",
+                    "summary": "Piloteye Data CLI 与 Skills 已更新",
                     "data": release,
                     "artifacts": [],
                     "warnings": [],
@@ -742,23 +790,23 @@ def main(argv: list[str] | None = None) -> int:
         if args.group == "uninstall":
             if not args.yes:
                 raise DataCoreCliError(
-                    "卸载会移除本机 CLI 授权与 DataCore Skills，尚未确认",
+                    "卸载会移除本机 CLI 授权与 Piloteye Data Skills，尚未确认",
                     code="confirmation_required",
-                    action="确认后使用 datacore uninstall --yes。",
+                    action="确认后使用 piloteye-data uninstall --yes。",
                 )
             delete_token(base_url)
             _source_root, names = _skill_inventory()
             skills_data = uninstall_skills(names)
             warnings = skills_data.pop("warnings")
             completed = subprocess.run(
-                [sys.executable, "-m", "pip", "uninstall", "-y", "datacore-cli"],
+                [sys.executable, "-m", "pip", "uninstall", "-y", _distribution()],
                 check=False,
                 capture_output=True,
                 text=True,
             )
             if completed.returncode != 0:
                 raise DataCoreCliError(
-                    "DataCore CLI 卸载失败",
+                    "Piloteye Data CLI 卸载失败",
                     code="uninstall_failed",
                     action="请重新运行官网卸载命令，或检查当前 Python 环境。",
                 )
@@ -766,7 +814,7 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "ok": True,
                     "command": "uninstall",
-                    "summary": "DataCore CLI 授权与 Skills 已移除",
+                    "summary": "Piloteye Data CLI 授权与 Skills 已移除",
                     "data": skills_data,
                     "artifacts": [],
                     "warnings": warnings,
@@ -782,7 +830,7 @@ def main(argv: list[str] | None = None) -> int:
                 result = {
                     "ok": True,
                     "command": "skills.list",
-                    "summary": f"内置 {len(names)} 个 DataCore Skills",
+                    "summary": f"内置 {len(names)} 个 Piloteye Data Skills",
                     "data": {"skills": names, "installation": status},
                     "artifacts": [],
                     "warnings": [],
@@ -806,16 +854,16 @@ def main(argv: list[str] | None = None) -> int:
             elif args.skills_command == "uninstall":
                 if not args.yes:
                     raise DataCoreCliError(
-                        "移除 DataCore Skills 尚未确认",
+                        "移除 Piloteye Data Skills 尚未确认",
                         code="confirmation_required",
-                        action="确认后使用 datacore skills uninstall --yes。",
+                        action="确认后使用 piloteye-data skills uninstall --yes。",
                     )
                 data = uninstall_skills(names)
                 warnings = data.pop("warnings")
                 result = {
                     "ok": True,
                     "command": "skills.uninstall",
-                    "summary": "DataCore Skills 已移除",
+                    "summary": "Piloteye Data Skills 已移除",
                     "data": data,
                     "artifacts": [],
                     "warnings": warnings,
@@ -844,7 +892,7 @@ def main(argv: list[str] | None = None) -> int:
                         {
                             "ok": True,
                             "command": "setup",
-                            "summary": "DataCore CLI、Skills 与平台授权均已就绪",
+                            "summary": "Piloteye Data CLI、Skills 与平台授权均已就绪",
                             "data": skills_result["data"],
                             "artifacts": [],
                             "warnings": skills_result["warnings"],
@@ -898,10 +946,14 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "ok": ready,
                     "command": "doctor",
-                    "summary": "DataCore CLI 已就绪" if ready else "DataCore CLI 需要完成配置",
+                    "summary": "Piloteye Data CLI 已就绪"
+                    if ready
+                    else "Piloteye Data CLI 需要完成配置",
                     "data": checks,
                     "artifacts": [],
-                    "warnings": [] if ready else ["运行 datacore setup 完成 Skills 与平台授权。"],
+                    "warnings": []
+                    if ready
+                    else ["运行 piloteye-data setup 完成 Skills 与平台授权。"],
                 },
                 as_json=args.as_json,
             )
@@ -929,12 +981,12 @@ def main(argv: list[str] | None = None) -> int:
         token = load_token(base_url)
         if not token:
             raise DataCoreCliError(
-                "尚未登录 DataCore CLI",
+                "尚未登录 Piloteye Data CLI",
                 code="authentication_required",
                 action={
-                    "neware": "运行 datacore auth login --neware 申请新威只读权限。",
-                    "unilab": "运行 datacore auth login --unilab 申请 UniLab 只读权限。",
-                }.get(args.group, "运行 datacore auth login。"),
+                    "neware": "运行 piloteye-data auth login --neware 申请新威只读权限。",
+                    "unilab": "运行 piloteye-data auth login --unilab 申请 UniLab 只读权限。",
+                }.get(args.group, "运行 piloteye-data auth login。"),
             )
         transport = DataCoreTransport(
             base_url=base_url,
@@ -962,7 +1014,7 @@ def main(argv: list[str] | None = None) -> int:
                 result = {
                     "ok": True,
                     "command": "auth.status",
-                    "summary": "DataCore CLI 授权有效",
+                    "summary": "Piloteye Data CLI 授权有效",
                     "data": {
                         "baseUrl": base_url,
                         "quota": remote,

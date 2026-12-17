@@ -1,10 +1,21 @@
-# DataCore CLI
+# Piloteye Data CLI
 
-DataCore CLI 将 DataCore 平台的普通用户能力提供给终端、自动化程序和 AI Agent。当前版本覆盖项目、实验、物质、工站预约、试剂任务、数据工具记录、UniLab 回传表格、新威通道查询与完整电导率预测迭代，并随安装包提供可安装的 DataCore Skills。
-
-CLI 始终以当前登录的 DataCore 用户执行，沿用平台项目、实验和操作权限。写操作与云端计算必须显式确认。
+在终端查询项目、实验、UniLab 回传表格和新威电池数据，管理预约、试剂和反馈，或运行电导率优化流程。CLI 和 Agent Skills 共用平台账号与权限。写入和云端计算仍需显式确认。
 
 完整文档与 Agent 可读入口：[datacore-cli.dp.cd.mba](https://datacore-cli.dp.cd.mba)
+
+## 选择命令入口
+
+| 用法 | 示例 |
+| --- | --- |
+| 常用短命令 | `pd login`、`pd whoami`、`pd project list` |
+| Piloteye 统一入口 | `pe data project list` 或 `piloteye data project list` |
+| 脚本与 Agent | `piloteye-data --json project list` |
+| 兼容入口 | `datacore project list`、`dc project list` |
+
+原 DataCore CLI 用户可以继续使用 `datacore`。所有入口共享登录、权限、环境变量、Skills 和输出格式。旧版用户在 macOS 或 Linux 上请重新运行一键安装脚本以创建新命令，可加 `--no-setup` 保留授权并跳过登录。旧脚本和 `DATACORE_*` 配置无需修改。
+
+如果机器上已有同名工具（例如系统计算器 `dc`），请使用 `piloteye-data`。一键安装会保留原有命令。手动安装 wheel 时请使用独立虚拟环境，新安装选 `piloteye_data`，升级旧包选 `datacore_cli`。两个包提供相同功能，同一环境只装一个。
 
 ## 一键安装
 
@@ -13,23 +24,23 @@ CLI 始终以当前登录的 DataCore 用户执行，沿用平台项目、实验
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/dptech-yb/datacore-cli/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/install.sh | sh
 ```
 
 ### Windows PowerShell
 
 ```powershell
-irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/install.ps1 | iex
+irm https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/install.ps1 | iex
 ```
 
 需要固定版本或不执行引导时，也可以直接安装 GitHub Release 中的 wheel：
 
 ```bash
-python -m pip install https://github.com/dptech-yb/datacore-cli/releases/download/v0.8.0/datacore_cli-0.8.0-py3-none-any.whl
-datacore setup
+python -m pip install https://github.com/dptech-yb/Piloteye-cli/releases/download/v0.8.0/piloteye_data-0.8.0-py3-none-any.whl
+pd setup
 ```
 
-安装脚本会验证 Release 中 wheel 的 SHA256，然后安装 CLI、同步 Skills 并引导浏览器授权。密码、飞书和 Bohrium 登录最终均授权给当前 DataCore 平台账号。
+安装脚本会验证 Release 中 wheel 的 SHA256，然后安装 CLI、同步 Skills 并引导浏览器授权。密码、飞书和 Bohrium 登录最终均授权给当前 Piloteye Data 平台账号。
 
 Skills 采用开放 Agent Skills 结构，统一安装到 `~/.agents/skills`。安装程序会识别已有的 Claude Code、Codex、Continue、Trae 等非通用目录并建立适配链接；Windows 或不支持符号链接的环境自动回退为复制。v0.1—v0.3 的 Codex 专属目录会在升级时无损迁移。
 
@@ -41,60 +52,60 @@ npx skills add https://datacore-cli.dp.cd.mba -g -y
 
 ### 交给 Agent 安装
 
-无法打开浏览器或回传授权链接时，在 DataCore 的 `/cli` 页面生成“Agent 安装指令”，复制整段给 Agent。指令中的 `dc_install_…` Token 约 10 分钟有效、只能兑换一次；Agent 通过标准输入执行：
+无法打开浏览器或回传授权链接时，在 Piloteye Data 的 `/cli` 页面生成“Agent 安装指令”，复制整段给 Agent。指令中的 `dc_install_…` Token 约 10 分钟有效、只能兑换一次；Agent 通过标准输入执行：
 
 ```bash
-datacore setup --install-token-stdin --allow-file-credential
+pd setup --install-token-stdin --allow-file-credential
 ```
 
 兑换后的正式凭据直接写入系统钥匙串；无钥匙串环境只有在上述明确选项下才保存为权限 `0600` 的本地文件。CLI 不打印正式凭据，授权可在个人中心随时撤销。
 
-云端模型任务使用当前 DataCore 用户在个人中心 OAuth 连接的 Bohrium 账号。AK 仅由 DataCore
+云端模型任务使用当前 Piloteye Data 用户在个人中心 OAuth 连接的 Bohrium 账号。AK 仅由 Piloteye Data
 服务端按任务获取，不进入 CLI、Skill、Agent、命令参数或对话。未连接时，CLI 会返回可打开的
 个人中心链接；完成连接后再继续原命令。
 
 ## 快速开始
 
 ```bash
-datacore setup
-datacore doctor
-datacore auth status
-datacore skills list
-datacore skills read datacore
-datacore skills install --force
-datacore --json capabilities
-datacore --json quota
+pd setup
+pd doctor
+pd auth status
+pd skills list
+pd skills read datacore
+pd skills install --force
+pd --json capabilities
+pd --json quota
 ```
 
 日常平台查询：
 
 ```bash
-datacore --json project list
-datacore --json experiment list
-datacore --json chemical search 'LiPF6'
-datacore --json booking list --year 2026 --month 8
-datacore --json reagent inventory --q EC
-datacore --json tool history --limit 20
+pd --json project list
+pd --json experiment list
+pd --json chemical search 'LiPF6'
+pd --json booking list --year 2026 --month 8
+pd --json reagent inventory --q EC
+pd --json tool history --limit 20
 ```
 
 创建或修改使用明确的 JSON 文件并显式确认；例如：
 
 ```bash
-datacore project create --file project.json --yes
-datacore booking create --file booking.json --yes
+pd project create --file project.json --yes
+pd booking create --file booking.json --yes
 ```
 
 专业电导工作流先按项目和实验列出可选轮次，再使用返回的轮次页面链接继续：
 
 ```bash
-datacore --json experiment list --project-id 17
-datacore --json conductivity list 48
-datacore --json conductivity status '<轮次页面链接>'
-datacore conductivity export '<轮次页面链接>' --format unilab --output task.xls
-datacore conductivity validate '<轮次页面链接>' measured.csv
-datacore conductivity upload '<轮次页面链接>' measured.csv --yes
-datacore conductivity train '<轮次页面链接>' --wait --yes
-datacore conductivity retry-fold '<轮次页面链接>' --fold 3 --yes
+pd --json experiment list --project-id 17
+pd --json conductivity list 48
+pd --json conductivity status '<轮次页面链接>'
+pd conductivity export '<轮次页面链接>' --format unilab --output task.xls
+pd conductivity validate '<轮次页面链接>' measured.csv
+pd conductivity upload '<轮次页面链接>' measured.csv --yes
+pd conductivity train '<轮次页面链接>' --wait --yes
+pd conductivity retry-fold '<轮次页面链接>' --fold 3 --yes
 ```
 
 完整约定见内置 Skills：
@@ -102,7 +113,7 @@ datacore conductivity retry-fold '<轮次页面链接>' --fold 3 --yes
 - `datacore`：平台访问、安全与命令约定。
 - `datacore-conductivity`：电导率预测迭代工作流。
 
-额度按 DataCore 用户累计，CLI、Skills 和第三方 Agent 共用；每天北京时间 00:00 自动进入新周期。运行 `datacore quota` 查看剩余量，管理员可在平台管理页设置长期覆盖或仅今日加额。
+额度按 Piloteye Data 用户累计，CLI、Skills 和第三方 Agent 共用；每天北京时间 00:00 自动进入新周期。运行 `pd quota` 查看剩余量，管理员可在平台管理页设置长期覆盖或仅今日加额。
 
 ## 自动化与 CI
 
@@ -110,7 +121,7 @@ datacore conductivity retry-fold '<轮次页面链接>' --fold 3 --yes
 
 ```bash
 export DATACORE_TOKEN='...'
-datacore --json conductivity status round28002
+pd --json conductivity status round28002
 ```
 
 成功输出包含 `ok`、`command`、`summary`、`data`、`artifacts` 和 `warnings`；失败输出包含稳定的 `code`、`message`、`action`、`retryable` 和 `details`。
@@ -118,17 +129,17 @@ datacore --json conductivity status round28002
 ## 更新与卸载
 
 ```bash
-datacore update
-curl -fsSL https://github.com/dptech-yb/datacore-cli/releases/latest/download/uninstall.sh | sh
+pd update
+curl -fsSL https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/uninstall.sh | sh
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/uninstall.ps1 | iex
+irm https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/uninstall.ps1 | iex
 ```
 
-`datacore update` 从官方 GitHub Release 下载 wheel，按同一 Release 的 `SHA256SUMS` 校验后安装，再同步 Skills；不依赖 PyPI。独立卸载脚本会撤销当前设备授权，并清理受管 CLI、启动器、Skills 和 Agent 适配链接；用户改过的 Skill 安全备份默认保留，明确需要一并删除时可执行 `curl -fsSL https://github.com/dptech-yb/datacore-cli/releases/latest/download/uninstall.sh | sh -s -- --purge-backups`，Windows 下载脚本后传入 `-PurgeBackups`。直接用 pip/wheel 安装的用户也可以运行 `datacore uninstall --yes`，但一键安装用户应使用独立脚本，以便同时清理专用 venv 和启动器。重复安装是幂等的，并会同步最新 Skills。非通用 Agent 没有被自动识别时，可运行 `datacore skills install --agent NAME --force`；使用 `--agent '*'` 可为所有内置适配目标安装。`datacore skills read NAME` 可直接向 Agent 返回完整 Skill 内容，无需猜测本机目录。
+`pd update` 从官方 GitHub Release 下载 wheel，按同一 Release 的 `SHA256SUMS` 校验后安装，再同步 Skills；不依赖 PyPI。独立卸载脚本会撤销当前设备授权，并清理受管 CLI、启动器、Skills 和 Agent 适配链接；用户改过的 Skill 安全备份默认保留，明确需要一并删除时可执行 `curl -fsSL https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/uninstall.sh | sh -s -- --purge-backups`，Windows 下载脚本后传入 `-PurgeBackups`。直接用 pip/wheel 安装的用户也可以运行 `pd uninstall --yes`，但一键安装用户应使用独立脚本，以便同时清理专用 venv 和启动器。重复安装是幂等的，并会同步最新 Skills。非通用 Agent 没有被自动识别时，可运行 `pd skills install --agent NAME --force`；使用 `--agent '*'` 可为所有内置适配目标安装。`pd skills read NAME` 可直接向 Agent 返回完整 Skill 内容，无需猜测本机目录。
 
 ## 发布可信度
 
@@ -145,24 +156,24 @@ irm https://github.com/dptech-yb/datacore-cli/releases/latest/download/uninstall
 ## UniLab 回传表格（v0.8.0）
 
 ```bash
-datacore auth login --unilab
-datacore unilab devices --json
-datacore unilab list --filename example.csv --json
-datacore unilab rows --upload-id 42 --all --json
-datacore unilab download --upload-id 42 --output original.csv
+pd auth login --unilab
+pd unilab devices --json
+pd unilab list --filename example.csv --json
+pd unilab rows --upload-id 42 --all --json
+pd unilab download --upload-id 42 --output original.csv
 ```
 
-将 42 换成 `data.items` 中的文件 ID。账号需要有 UniLab 数据读取权限。同时使用新威请运行 `datacore auth login --unilab --neware`。[按设备、日期回溯和下载原件](https://datacore-cli.dp.cd.mba/workflows/unilab/)
+将 42 换成 `data.items` 中的文件 ID。账号需要有 UniLab 数据读取权限。同时使用新威请运行 `pd auth login --unilab --neware`。[按设备、日期回溯和下载原件](https://datacore-cli.dp.cd.mba/workflows/unilab/)
 
 ## 新威通道与历史测点（v0.7.0）
 
 在已开放新威查询的平台上，使用有新威查询权限的账号执行以下命令。已有授权不会自动扩权。
 
 ```bash
-datacore auth login --neware
-datacore neware channel --barcode "EXAMPLE-001" --json
-datacore neware records --test-id 12345 --all --json > records.json
-datacore skills read datacore-neware
+pd auth login --neware
+pd neware channel --barcode "EXAMPLE-001" --json
+pd neware records --test-id 12345 --all --json > records.json
+pd skills read datacore-neware
 ```
 
 将示例 12345 换成通道查询返回的测试 ID。历史数据在 `data.points`。大任务可用 `--limit 500` 逐页读取，保存 `data.nextCursor`，下次用 `--cursor` 续读或取新增测点。[使用说明](https://datacore-cli.dp.cd.mba/workflows/neware/)
@@ -171,18 +182,18 @@ datacore skills read datacore-neware
 
 ## 反馈与需求澄清（v0.5.0）
 
-`datacore feedback new` 在交互终端使用平台 AI 澄清需求，确认后提交；可用 `--image redacted.png`、`--page /example`、`--tool example-tool`、`--project 7` 明确附加上下文。截图应先在本机打码并导出扁平 PNG/JPEG/WebP，最大 5 MiB。默认私有，CLI 不会自动读取其他本机文件。
+`pd feedback new` 在交互终端使用平台 AI 澄清需求，确认后提交；可用 `--image redacted.png`、`--page /example`、`--tool example-tool`、`--project 7` 明确附加上下文。截图应先在本机打码并导出扁平 PNG/JPEG/WebP，最大 5 MiB。默认私有，CLI 不会自动读取其他本机文件。
 
 Agent 使用随包分发的 `datacore-feedback` Skill，先问清改哪里、现状、期望、例子、使用者与频率、紧急程度与影响，再复述并取得用户确认：
 
 ```sh
-datacore skills read datacore-feedback
-datacore feedback submit --json --file feedback.json --yes
-datacore feedback list --json
-datacore feedback show 0123456789abcdef0123456789abcdef --json
-datacore feedback comment 0123456789abcdef0123456789abcdef "补充一个已确认的例子。" --yes
-datacore feedback accept 0123456789abcdef0123456789abcdef --yes
-datacore feedback reopen 0123456789abcdef0123456789abcdef --message "确认的例子仍未通过。" --yes
+pd skills read datacore-feedback
+pd feedback submit --json --file feedback.json --yes
+pd feedback list --json
+pd feedback show 0123456789abcdef0123456789abcdef --json
+pd feedback comment 0123456789abcdef0123456789abcdef "补充一个已确认的例子。" --yes
+pd feedback accept 0123456789abcdef0123456789abcdef --yes
+pd feedback reopen 0123456789abcdef0123456789abcdef --message "确认的例子仍未通过。" --yes
 ```
 
 缺项返回 `feedback_incomplete` 和 `error.details.questions`，不会自动保存为已澄清。平台需开放反馈中心，个人 Token 需 `feedback:read`、`feedback:write`；旧 Token 不会自动扩权。详细字段与示例见[反馈工作流](https://datacore-cli.dp.cd.mba/workflows/feedback/)。

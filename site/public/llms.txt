@@ -1,6 +1,6 @@
-# DataCore CLI
+# Piloteye Data CLI
 
-> DataCore 平台 CLI 与可安装 Agent Skills。统一开放普通用户平台能力。
+> Piloteye Data 平台 CLI 与可安装 Agent Skills。统一开放普通用户平台能力。
 
 ## Start here
 
@@ -18,7 +18,7 @@
 
 - [commands.json](/commands.json)
 - [Agent Skills discovery](/.well-known/agent-skills/index.json)
-- [DataCore Skill](/skills/datacore/SKILL.md)
+- [Piloteye Data Skill](/skills/datacore/SKILL.md)
 - [Conductivity Skill](/skills/datacore-conductivity/SKILL.md)
 - [Feedback Skill](/skills/datacore-feedback/SKILL.md)
 - [Neware Skill](/skills/datacore-neware/SKILL.md)

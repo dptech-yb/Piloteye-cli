@@ -1,4 +1,4 @@
-"""DataCore ordinary-user platform commands shared by terminal and AI Agents."""
+"""Piloteye Data ordinary-user platform commands shared by terminal and AI Agents."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class PlatformEngine:
     def _confirmed(params: dict[str, Any], action: str) -> None:
         if not bool(params.get("confirmed") or params.get("yes")):
             raise DataCoreCliError(
-                f"{action}会修改 DataCore，尚未确认",
+                f"{action}会修改 Piloteye Data，尚未确认",
                 code="confirmation_required",
                 action="检查目标和 JSON 后使用 --yes；Agent 必须先取得用户明确同意。",
             )
@@ -380,7 +380,7 @@ class PlatformEngine:
         except DataCoreCliError as exc:
             if exc.code in {"insufficient_scope", "authentication_required"}:
                 exc.action = (
-                    "运行 datacore auth login --neware 申请只读权限，账号需有新威访问权限。"
+                    "运行 piloteye-data auth login --neware 申请只读权限，账号需有新威访问权限。"
                 )
             elif exc.status_code == 404 or exc.code == "cli_route_not_allowed":
                 exc.action = "请确认所连接的平台已开放新威通道查询。"
@@ -425,7 +425,7 @@ class PlatformEngine:
                 page = self.transport.post("/api/cli-platform/neware/records", json_body=body)
             except DataCoreCliError as exc:
                 if exc.code in {"insufficient_scope", "authentication_required"}:
-                    exc.action = "运行 datacore auth login --neware 申请新威只读权限。"
+                    exc.action = "运行 piloteye-data auth login --neware 申请新威只读权限。"
                 elif exc.status_code == 404 or exc.code == "cli_route_not_allowed":
                     exc.action = "请确认所连接的平台已开放新威逐点查询。"
                 elif exc.status_code == 422:
