@@ -270,8 +270,13 @@ def _auth_login(
     no_browser: bool,
     allow_file_credential: bool,
     neware: bool = False,
+    unilab: bool = False,
 ) -> int:
-    scopes = [*STANDARD_SCOPES, "neware:read"] if neware else STANDARD_SCOPES
+    scopes = list(STANDARD_SCOPES)
+    if neware:
+        scopes.append("neware:read")
+    if unilab:
+        scopes.append("unilab:read")
     body = {
         "clientName": "Piloteye Data CLI",
         "deviceName": socket.gethostname(),
@@ -289,6 +294,12 @@ def _auth_login(
             authorization_warnings.append(
                 "当前平台尚不支持反馈权限，已保留其他命令的原有授权；"
                 "平台升级后运行 piloteye-data auth login 重新申请反馈权限。"
+            )
+        if unilab and response.status_code == 400 and "unilab:read" in response.text:
+            raise DataCoreCliError(
+                "当前平台尚未开放 UniLab 查询授权",
+                code="unilab_unavailable",
+                action="请管理员启用 unilab:read 后再运行 pd login --unilab。",
             )
         if neware and response.status_code == 400 and "neware:read" in response.text:
             raise DataCoreCliError(
@@ -466,6 +477,11 @@ def _parser(prog: str = "pd") -> argparse.ArgumentParser:
     auth_sub = auth.add_subparsers(dest="auth_command", required=True)
     login = auth_sub.add_parser("login", help="在浏览器中授权当前设备")
     login.add_argument("--no-browser", action="store_true")
+    login.add_argument(
+        "--unilab",
+        action="store_true",
+        help="在常规权限外申请 UniLab 回传 CSV 只读权限，可与 --neware 同用",
+    )
     login_source = login.add_mutually_exclusive_group()
     login_source.add_argument(
         "--neware", action="store_true", help="在常规权限外申请新威通道与历史测点只读查询"
@@ -590,6 +606,30 @@ def _parser(prog: str = "pd") -> argparse.ArgumentParser:
     confirm = rsub.add_parser("confirm", help="确认任务")
     confirm.add_argument("id")
     confirm.add_argument("--yes", action="store_true")
+
+    unilab = sub.add_parser("unilab", help="回溯 UniLab 已回传的 CSV（只读）")
+    usub = unilab.add_subparsers(dest="unilab_command", required=True)
+    devices = usub.add_parser("devices", help="列出有回传记录的设备")
+    uploads = usub.add_parser("list", help="按最近接收时间倒序查询历史 CSV")
+    uploads.add_argument("--device", help="完整设备号")
+    uploads.add_argument("--filename", help="原始或历次回传的完整文件名")
+    uploads.add_argument("--start", help="最近接收时间起点，含北京时间日期或带时区的 ISO 时间")
+    uploads.add_argument("--end", help="含北京时间整日，或不含指定的带时区 ISO 时刻")
+    rows = usub.add_parser("rows", help="按上传 ID 读取 CSV 的列和数据行")
+    download = usub.add_parser("download", help="下载原始 CSV 并校验 SHA-256")
+    download.add_argument("--output", required=True, help="另存为本地文件，不覆盖已有文件")
+    for command in (rows, download):
+        command.add_argument("--upload-id", required=True, type=int, help="unilab list 返回的 id")
+    for command, maximum in ((uploads, 1000), (rows, 500)):
+        command.add_argument("--offset", type=int, default=0, help="跳过的文件或行数")
+        command.add_argument(
+            "--limit", type=int, default=100, help=f"每页 1–{maximum} 条，默认 100"
+        )
+        command.add_argument("--all", action="store_true", help="从 offset 起自动翻到末页")
+    for command in (devices, uploads, rows, download):
+        command.add_argument(
+            "--json", action="store_true", dest="as_json", default=argparse.SUPPRESS
+        )
 
     neware = sub.add_parser("neware", help="查询新威同步记录")
     nsub = neware.add_subparsers(dest="neware_command", required=True)
@@ -920,6 +960,10 @@ def main(argv: list[str] | None = None, *, prog: str | None = None) -> int:
             return 0 if ready else 1
 
         if args.group == "auth" and args.auth_command == "login":
+            if args.install_token_stdin and args.unilab:
+                raise DataCoreCliError(
+                    "安装凭据的权限由签发方指定，不能同时使用 --unilab", code="invalid_argument"
+                )
             if args.install_token_stdin:
                 return _auth_login_with_install_token(
                     base_url,
@@ -932,17 +976,17 @@ def main(argv: list[str] | None = None, *, prog: str | None = None) -> int:
                 no_browser=args.no_browser,
                 allow_file_credential=args.allow_file_credential,
                 neware=args.neware,
+                unilab=args.unilab,
             )
         token = load_token(base_url)
         if not token:
             raise DataCoreCliError(
                 "尚未登录 Piloteye Data CLI",
                 code="authentication_required",
-                action=(
-                    "运行 piloteye-data auth login --neware 申请新威只读权限。"
-                    if args.group == "neware"
-                    else "运行 piloteye-data auth login。"
-                ),
+                action={
+                    "neware": "运行 piloteye-data auth login --neware 申请新威只读权限。",
+                    "unilab": "运行 piloteye-data auth login --unilab 申请 UniLab 只读权限。",
+                }.get(args.group, "运行 piloteye-data auth login。"),
             )
         transport = DataCoreTransport(
             base_url=base_url,

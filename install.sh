@@ -187,5 +187,7 @@ if [ "$RUN_SETUP" -eq 1 ]; then
   fi
 else
   "$INSTALL_ROOT/venv/bin/datacore" skills install --force
-  printf '%s\n' "Run 'datacore setup' to authorize this device."
+  setup_cli="$INSTALL_ROOT/venv/bin/piloteye-data"
+  [ -x "$setup_cli" ] || setup_cli="$INSTALL_ROOT/venv/bin/datacore"
+  printf 'To authorize this device, run "%s" setup.\n' "$setup_cli"
 fi

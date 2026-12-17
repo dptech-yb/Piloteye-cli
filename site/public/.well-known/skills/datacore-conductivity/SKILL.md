@@ -2,7 +2,7 @@
 name: datacore-conductivity
 description: "Inspect and operate Piloteye Data's conductivity Bayesian-optimization loop through the Piloteye Data CLI. Apply for conductivity round status, recommendations, UniLab exports, measured-result validation/upload, five-fold training, fold recovery, model comparison, stop/continue decisions, or opening the next round."
 metadata:
-  version: "0.7.1"
+  version: "0.8.0"
   requires:
     bins: ["piloteye-data"]
   cliHelp: "piloteye-data conductivity --help"

@@ -6,28 +6,28 @@
       "type": "archive",
       "description": "Use Piloteye Data platform capabilities through the Piloteye Data CLI. Apply when a user asks to inspect or operate Piloteye Data projects, experiments, conductivity optimization, reports, tools, reservations, reagents, or other Piloteye Data resources. The CLI always acts as the signed-in Piloteye Data user and preserves platform permissions.",
       "url": "datacore.zip",
-      "digest": "sha256:9a78c7a1483c1818683b091ceebabee070a1fd2762aaed0c4803ebe70bba8d82"
+      "digest": "sha256:c1e995319d25b0cd6104a1c1a7d8732baffd557ced1a5c36ee5c6aaf4584984d"
     },
     {
       "name": "datacore-conductivity",
       "type": "archive",
       "description": "Inspect and operate Piloteye Data's conductivity Bayesian-optimization loop through the Piloteye Data CLI. Apply for conductivity round status, recommendations, UniLab exports, measured-result validation/upload, five-fold training, fold recovery, model comparison, stop/continue decisions, or opening the next round.",
       "url": "datacore-conductivity.zip",
-      "digest": "sha256:ea7ae98de7b6a118ea2ac93858e65989a1d3f06cab089dd13cba2c75f1f1f87f"
+      "digest": "sha256:bd775af1bc98cabb6402aa982b03995168b027def34bce23eac03eac4f0208e2"
     },
     {
       "name": "datacore-feedback",
       "type": "archive",
       "description": "Clarify and submit Piloteye Data feedback when a user wants a page or tool changed, requests a new feature, or needs to review or accept an existing request. Ask plain-language questions, confirm the user's intent, then use the Piloteye Data CLI.",
       "url": "datacore-feedback.zip",
-      "digest": "sha256:972ec4ef31175260a104100b1d65e745660923e287160d109ea898a0d4d8b3fd"
+      "digest": "sha256:db205f944003748063726130672a28f6783452a63da2cce16db3e768e90eb0f2"
     },
     {
       "name": "datacore-neware",
       "type": "archive",
       "description": "按电池条码查新威通道，按 Test ID 分页或增量读取历史电压、电流、容量、能量，供绘制曲线。Use for read-only Neware battery barcode to channel lookup, including ambiguous, stale or reused channels.",
       "url": "datacore-neware.zip",
-      "digest": "sha256:ab9cfb1b0e146fdf904ab3d627e56876ee398eafbe2f95bba0410c4e795b8b04"
+      "digest": "sha256:3f41cfc3c9eac0370eb02c749abc2f98c6267767254f7ad97e0136793437eccb"
     }
   ]
 }

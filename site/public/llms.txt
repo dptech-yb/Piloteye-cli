@@ -7,6 +7,7 @@
 - [安装与快速开始](/getting-started/install.md)
 - [身份、授权与权限](/getting-started/authentication.md)
 - [第三方 Agent 接入](/agents/index.md)
+- [回溯 UniLab 已回传的 CSV](/workflows/unilab.md)
 - [按电池条码查询新威通道](/workflows/neware.md)
 - [电导率预测迭代](/workflows/conductivity.md)
 - [CLI 命令参考](/reference/commands.md)

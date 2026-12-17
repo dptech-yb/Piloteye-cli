@@ -2,7 +2,7 @@
 name: datacore-neware
 description: "按电池条码查新威通道，按 Test ID 分页或增量读取历史电压、电流、容量、能量，供绘制曲线。Use for read-only Neware battery barcode to channel lookup, including ambiguous, stale or reused channels."
 metadata:
-  version: "0.7.1"
+  version: "0.8.0"
   requires:
     bins: ["piloteye-data"]
   cliHelp: "piloteye-data neware --help"

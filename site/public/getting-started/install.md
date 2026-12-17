@@ -13,7 +13,7 @@ Piloteye Data CLI 需要 Python 3.10 或更高版本。安装程序只写入当�
 | 脚本与 Agent | `piloteye-data --json project list` |
 | 兼容入口 | `datacore project list`、`dc project list` |
 
-原 DataCore CLI 用户可以继续使用 `datacore`。所有入口共享登录、权限、环境变量、Skills 和输出格式。旧版用户在 macOS 或 Linux 上请重新运行一键安装脚本以创建新命令，可加 `--no-setup` 保留授权并跳过登录。旧脚本和 `DATACORE_*` 配置无需修改。
+旧版命令 `datacore` 仍可使用。所有入口共享登录、权限、环境变量、Skills 和输出格式。旧版用户在 macOS 或 Linux 上请重新运行一键安装脚本以创建新命令，可加 `--no-setup` 保留授权并跳过登录。旧脚本和 `DATACORE_*` 配置无需修改。
 
 如果机器上已有同名工具（例如系统计算器 `dc`），请使用 `piloteye-data`。一键安装会保留原有命令。手动安装 wheel 时请使用独立虚拟环境，新安装选 `piloteye_data`，升级旧包选 `datacore_cli`。两个包提供相同功能，同一环境只装一个。
 
@@ -95,7 +95,7 @@ pd --json conductivity status '完整的 Piloteye Data 电导页面 URL'
 
 ```bash
 curl -fsSL https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/install.sh \
-  | sh -s -- --version v0.7.1 --no-setup
+  | sh -s -- --version v0.8.0 --no-setup
 ```
 
 也可以从 [GitHub Releases](https://github.com/dptech-yb/Piloteye-cli/releases) 下载 wheel、校验和、SBOM 和 Sigstore bundle。

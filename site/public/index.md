@@ -1,7 +1,7 @@
 # Piloteye Data CLI
 
 Piloteye Data CLI 将平台能力提供给终端、自动化程序和 AI Agent。
-当前版本覆盖项目、实验、物质、预约、试剂、工具记录、新威通道查询与完整电导率预测迭代，
+支持项目、实验、物质、预约、试剂、工具记录、UniLab 回传表格、新威数据与电导率预测迭代，
 并沿用当前登录用户的 Piloteye Data 权限。
 
 - 人类文档：https://datacore-cli.dp.cd.mba/

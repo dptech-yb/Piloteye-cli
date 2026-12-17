@@ -2,7 +2,7 @@
 name: datacore-feedback
 description: "Clarify and submit Piloteye Data feedback when a user wants a page or tool changed, requests a new feature, or needs to review or accept an existing request. Ask plain-language questions, confirm the user's intent, then use the Piloteye Data CLI."
 metadata:
-  version: "0.7.1"
+  version: "0.8.0"
   requires:
     bins: ["piloteye-data"]
   cliHelp: "piloteye-data feedback --help"

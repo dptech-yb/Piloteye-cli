@@ -1,8 +1,8 @@
 # Piloteye Data CLI
 
-在终端查询项目、实验和新威电池数据，管理预约、试剂和反馈，或运行电导率优化流程。CLI 和 Agent Skills 共用平台账号与权限。写入和云端计算仍需显式确认。
+在终端查询项目、实验、UniLab 回传表格和新威电池数据，管理预约、试剂和反馈，或运行电导率优化流程。CLI 和 Agent Skills 共用平台账号与权限。写入和云端计算仍需显式确认。
 
-完整文档与 Agent 可读入口：[datacore-cli.dp.cd.mba](https://datacore-cli.dp.cd.mba)
+完整文档与 Agent 可读入口：[Piloteye Data CLI 文档](https://datacore-cli.dp.cd.mba)
 
 ## 选择命令入口
 
@@ -13,7 +13,7 @@
 | 脚本与 Agent | `piloteye-data --json project list` |
 | 兼容入口 | `datacore project list`、`dc project list` |
 
-原 DataCore CLI 用户可以继续使用 `datacore`。所有入口共享登录、权限、环境变量、Skills 和输出格式。旧版用户在 macOS 或 Linux 上请重新运行一键安装脚本以创建新命令，可加 `--no-setup` 保留授权并跳过登录。旧脚本和 `DATACORE_*` 配置无需修改。
+旧版命令 `datacore` 仍可使用。所有入口共享登录、权限、环境变量、Skills 和输出格式。旧版用户在 macOS 或 Linux 上请重新运行一键安装脚本以创建新命令，可加 `--no-setup` 保留授权并跳过登录。旧脚本和 `DATACORE_*` 配置无需修改。
 
 如果机器上已有同名工具（例如系统计算器 `dc`），请使用 `piloteye-data`。一键安装会保留原有命令。手动安装 wheel 时请使用独立虚拟环境，新安装选 `piloteye_data`，升级旧包选 `datacore_cli`。两个包提供相同功能，同一环境只装一个。
 
@@ -36,7 +36,7 @@ irm https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/install.p
 需要固定版本或不执行引导时，也可以直接安装 GitHub Release 中的 wheel：
 
 ```bash
-python -m pip install https://github.com/dptech-yb/Piloteye-cli/releases/download/v0.7.1/piloteye_data-0.7.1-py3-none-any.whl
+python -m pip install https://github.com/dptech-yb/Piloteye-cli/releases/download/v0.8.0/piloteye_data-0.8.0-py3-none-any.whl
 pd setup
 ```
 
@@ -152,6 +152,18 @@ irm https://github.com/dptech-yb/Piloteye-cli/releases/latest/download/uninstall
 - GitHub Artifact Attestation 构建来源证明。
 
 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+## UniLab 回传表格（v0.8.0）
+
+```bash
+pd auth login --unilab
+pd unilab devices --json
+pd unilab list --filename example.csv --json
+pd unilab rows --upload-id 42 --all --json
+pd unilab download --upload-id 42 --output original.csv
+```
+
+将 42 换成 `data.items` 中的文件 ID。账号需要有 UniLab 数据读取权限。同时使用新威请运行 `pd auth login --unilab --neware`。[按设备、日期回溯和下载原件](https://datacore-cli.dp.cd.mba/workflows/unilab/)
 
 ## 新威通道与历史测点（v0.7.0）
 

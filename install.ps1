@@ -124,7 +124,9 @@ try {
         else { & $DataCoreExe setup }
     } else {
         & $DataCoreExe skills install --force
-        Write-Host "Run 'datacore setup' to authorize this device."
+        $SetupCli = Join-Path $ScriptsDir 'piloteye-data.exe'
+        if (-not (Test-Path -LiteralPath $SetupCli)) { $SetupCli = $DataCoreExe }
+        Write-Host "To authorize this device, run & '$SetupCli' setup"
     }
 }
 finally {

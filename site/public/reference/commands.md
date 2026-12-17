@@ -77,6 +77,7 @@
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 | `--no-browser` | — |
+| `--unilab` | 在常规权限外申请 UniLab 回传 CSV 只读权限，可与 --neware 同用 |
 | `--neware` | 在常规权限外申请新威通道与历史测点只读查询 |
 | `--install-token-stdin` | 从标准输入安全兑换一次性 Agent 安装 Token |
 | `--allow-file-credential` | — |
@@ -123,6 +124,7 @@
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 | `--no-browser` | — |
+| `--unilab` | 在常规权限外申请 UniLab 回传 CSV 只读权限，可与 --neware 同用 |
 | `--neware` | 在常规权限外申请新威通道与历史测点只读查询 |
 | `--install-token-stdin` | 从标准输入安全兑换一次性 Agent 安装 Token |
 | `--allow-file-credential` | — |
@@ -786,6 +788,79 @@
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 | `--yes` | — |
+
+## `piloteye-data unilab devices`
+
+列出有回传记录的设备
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+| `--json` | — |
+
+## `piloteye-data unilab list`
+
+按最近接收时间倒序查询历史 CSV
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+| `--device` | 完整设备号 |
+| `--filename` | 原始或历次回传的完整文件名 |
+| `--start` | 最近接收时间起点，含北京时间日期或带时区的 ISO 时间 |
+| `--end` | 含北京时间整日，或不含指定的带时区 ISO 时刻 |
+| `--offset` | 跳过的文件或行数 |
+| `--limit` | 每页 1–1000 条，默认 100 |
+| `--all` | 从 offset 起自动翻到末页 |
+| `--json` | — |
+
+## `piloteye-data unilab rows`
+
+按上传 ID 读取 CSV 的列和数据行
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+| `--upload-id` | unilab list 返回的 id |
+| `--offset` | 跳过的文件或行数 |
+| `--limit` | 每页 1–500 条，默认 100 |
+| `--all` | 从 offset 起自动翻到末页 |
+| `--json` | — |
+
+## `piloteye-data unilab download`
+
+下载原始 CSV 并校验 SHA-256
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+| `--output` | 另存为本地文件，不覆盖已有文件 |
+| `--upload-id` | unilab list 返回的 id |
+| `--json` | — |
 
 ## `piloteye-data neware channel`
 
