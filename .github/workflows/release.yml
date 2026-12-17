@@ -47,7 +47,9 @@ jobs:
             --pyproject pyproject.toml \
             --output-reproducible \
             --output-format JSON \
-            --output-file "dist/datacore-cli-${GITHUB_REF_NAME#v}.cdx.json"
+            --output-file "dist/piloteye-data-${GITHUB_REF_NAME#v}.cdx.json"
+          python scripts/build_compat_wheel.py
+          python -m twine check dist/*.whl
           (cd dist && sha256sum -- *.whl *.tar.gz *.sh *.ps1 *.cdx.json > SHA256SUMS && sha256sum --check SHA256SUMS)
       - name: Sign checksum manifest with Sigstore OIDC
         run: python -m sigstore sign --bundle dist/SHA256SUMS.sigstore.json dist/SHA256SUMS
@@ -63,7 +65,7 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes --title "DataCore CLI $GITHUB_REF_NAME"
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes --title "Piloteye Data CLI $GITHUB_REF_NAME"
 
   publish-pypi:
     needs: build-release
@@ -79,5 +81,5 @@ jobs:
           name: release-dist
           path: dist
       - name: Keep only Python distribution files
-        run: find dist -type f ! -name '*.whl' ! -name '*.tar.gz' -delete
+        run: find dist -type f ! -name 'piloteye_data-*.whl' ! -name 'piloteye_data-*.tar.gz' -delete
       - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # release/v1

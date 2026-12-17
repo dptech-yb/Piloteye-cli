@@ -1,13 +1,13 @@
 ---
 title: CLI 命令参考
-description: 由当前 DataCore CLI 参数定义自动生成的命令与选项参考。
+description: 由当前 Piloteye Data CLI 参数定义自动生成的命令与选项参考。
 ---
 
-> 本页由 CLI 参数定义自动生成。命令变更后，文档构建会同步更新并检查差异。
+> 可将 `piloteye-data` 换成 `pd` 或 `pe data`，原有 `datacore` 脚本仍可用。
 
-## `datacore setup`
+## `piloteye-data setup`
 
-安装 Skills 并登录 DataCore
+安装 Skills 并登录 Piloteye Data
 
 ### 选项
 
@@ -22,7 +22,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--install-token-stdin` | — |
 | `--allow-file-credential` | — |
 
-## `datacore doctor`
+## `piloteye-data doctor`
 
 检查 CLI、Skills、网络和授权状态
 
@@ -36,7 +36,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore update`
+## `piloteye-data update`
 
 升级 CLI 并同步 Skills
 
@@ -51,7 +51,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--version` | — |
 
-## `datacore uninstall`
+## `piloteye-data uninstall`
 
 从当前 Python 环境移除 CLI 包、授权与 Skills
 
@@ -66,7 +66,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--yes` | — |
 
-## `datacore auth login`
+## `piloteye-data auth login`
 
 在浏览器中授权当前设备
 
@@ -84,7 +84,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--install-token-stdin` | 从标准输入安全兑换一次性 Agent 安装 Token |
 | `--allow-file-credential` | — |
 
-## `datacore auth logout`
+## `piloteye-data auth logout`
 
 撤销当前设备授权
 
@@ -98,7 +98,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore auth status`
+## `piloteye-data auth status`
 
 查看当前登录身份与授权状态
 
@@ -112,7 +112,53 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore skills install`
+## `piloteye-data login`
+
+登录（auth login）
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+| `--no-browser` | — |
+| `--neware` | 在常规权限外申请新威通道与历史测点只读查询 |
+| `--install-token-stdin` | 从标准输入安全兑换一次性 Agent 安装 Token |
+| `--allow-file-credential` | — |
+
+## `piloteye-data whoami`
+
+查看当前身份（auth status）
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+
+## `piloteye-data logout`
+
+退出登录（auth logout）
+
+### 选项
+
+| 选项 | 说明 |
+| --- | --- |
+| `--base-url` | — |
+| `--json` | — |
+| `--request-id` | 为本次调用指定可追踪请求 ID |
+| `--timeout` | HTTP 请求超时秒数 |
+| `--version` | show program's version number and exit |
+
+## `piloteye-data skills install`
 
 将内置 Skills 同步到通用 Agent 目录
 
@@ -129,7 +175,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--agent` | 为指定的非通用 Agent 添加适配目录；可重复，使用 * 表示全部 |
 | `--copy` | 复制到 Agent 目录而非创建符号链接 |
 
-## `datacore skills list`
+## `piloteye-data skills list`
 
 列出 CLI 自带的 Skills
 
@@ -143,7 +189,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore skills read`
+## `piloteye-data skills read`
 
 读取一个内置 Skill 的完整说明
 
@@ -163,9 +209,9 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore skills uninstall`
+## `piloteye-data skills uninstall`
 
-移除 DataCore Skills
+移除 Piloteye Data Skills
 
 ### 选项
 
@@ -178,7 +224,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--yes` | — |
 
-## `datacore quota`
+## `piloteye-data quota`
 
 查看今日自动化额度
 
@@ -192,7 +238,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore capabilities`
+## `piloteye-data capabilities`
 
 查看平台开放能力目录
 
@@ -206,7 +252,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore project list`
+## `piloteye-data project list`
 
 列出有权访问的项目
 
@@ -220,7 +266,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore project show`
+## `piloteye-data project show`
 
 查看项目详情
 
@@ -240,7 +286,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore project lineage`
+## `piloteye-data project lineage`
 
 查看项目数据血缘
 
@@ -260,7 +306,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore project create`
+## `piloteye-data project create`
 
 从 JSON 创建项目
 
@@ -276,7 +322,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore project update`
+## `piloteye-data project update`
 
 从 JSON 更新项目
 
@@ -298,7 +344,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore experiment list`
+## `piloteye-data experiment list`
 
 列出有权访问的实验
 
@@ -313,7 +359,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--project-id` | — |
 
-## `datacore experiment show`
+## `piloteye-data experiment show`
 
 查看实验完整记录
 
@@ -333,7 +379,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore experiment lineage`
+## `piloteye-data experiment lineage`
 
 查看实验数据血缘
 
@@ -353,7 +399,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore experiment create`
+## `piloteye-data experiment create`
 
 在任务下从 JSON 创建实验
 
@@ -375,7 +421,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore experiment update`
+## `piloteye-data experiment update`
 
 从 JSON 更新实验
 
@@ -397,7 +443,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore chemical search`
+## `piloteye-data chemical search`
 
 搜索物质
 
@@ -420,7 +466,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--limit` | — |
 | `--offset` | — |
 
-## `datacore chemical show`
+## `piloteye-data chemical show`
 
 查看物质详情
 
@@ -440,7 +486,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore chemical resolve`
+## `piloteye-data chemical resolve`
 
 批量解析物质名称
 
@@ -460,7 +506,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore booking list`
+## `piloteye-data booking list`
 
 查看预约
 
@@ -476,7 +522,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--year` | — |
 | `--month` | — |
 
-## `datacore booking show`
+## `piloteye-data booking show`
 
 查看预约详情
 
@@ -496,7 +542,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore booking qualified`
+## `piloteye-data booking qualified`
 
 查看可选执行人
 
@@ -512,7 +558,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--station` | — |
 | `--material-state` | — |
 
-## `datacore booking create`
+## `piloteye-data booking create`
 
 从 JSON 创建预约
 
@@ -528,7 +574,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore booking update`
+## `piloteye-data booking update`
 
 从 JSON 更新预约
 
@@ -550,7 +596,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore booking cancel`
+## `piloteye-data booking cancel`
 
 取消预约
 
@@ -571,7 +617,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--yes` | — |
 
-## `datacore reagent inventory`
+## `piloteye-data reagent inventory`
 
 查询库存
 
@@ -589,7 +635,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--limit` | — |
 | `--offset` | — |
 
-## `datacore reagent substances`
+## `piloteye-data reagent substances`
 
 查询试剂物质
 
@@ -607,7 +653,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--limit` | — |
 | `--offset` | — |
 
-## `datacore reagent workbench`
+## `piloteye-data reagent workbench`
 
 查看工作台
 
@@ -625,7 +671,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--limit` | — |
 | `--offset` | — |
 
-## `datacore reagent tasks`
+## `piloteye-data reagent tasks`
 
 查看任务
 
@@ -643,7 +689,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--limit` | — |
 | `--offset` | — |
 
-## `datacore reagent task`
+## `piloteye-data reagent task`
 
 查看任务详情
 
@@ -663,7 +709,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore reagent create-task`
+## `piloteye-data reagent create-task`
 
 从 JSON 创建任务
 
@@ -679,7 +725,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore reagent assign`
+## `piloteye-data reagent assign`
 
 指派任务
 
@@ -701,7 +747,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore reagent status`
+## `piloteye-data reagent status`
 
 更新任务状态
 
@@ -723,7 +769,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--file` | JSON 请求文件 |
 | `--yes` | 确认本次写入 |
 
-## `datacore reagent confirm`
+## `piloteye-data reagent confirm`
 
 确认任务
 
@@ -744,7 +790,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--yes` | — |
 
-## `datacore neware channel`
+## `piloteye-data neware channel`
 
 按完整电池条码查询候选通道和最近测点
 
@@ -760,7 +806,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--barcode` | 完整电池条码，保留前导零和大小写 |
 | `--json` | — |
 
-## `datacore neware records`
+## `piloteye-data neware records`
 
 按 Test ID 读取新威历史测点，支持分页和增量
 
@@ -779,7 +825,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--all` | 自动翻页，合并输出当前可读测点 |
 | `--json` | — |
 
-## `datacore tool history`
+## `piloteye-data tool history`
 
 查看本人的工具运行历史
 
@@ -794,7 +840,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--limit` | — |
 
-## `datacore feedback new`
+## `piloteye-data feedback new`
 
 在终端与平台 AI 澄清并确认提交
 
@@ -821,7 +867,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--project` | 目标项目编号 |
 | `--json` | — |
 
-## `datacore feedback submit`
+## `piloteye-data feedback submit`
 
 提交结构化反馈，缺项返回待问问题
 
@@ -842,7 +888,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--project` | 目标项目编号 |
 | `--json` | — |
 
-## `datacore feedback list`
+## `piloteye-data feedback list`
 
 查看反馈及处理进度
 
@@ -862,7 +908,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--limit` | — |
 | `--json` | — |
 
-## `datacore feedback show`
+## `piloteye-data feedback show`
 
 查看反馈详情
 
@@ -883,7 +929,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--json` | — |
 
-## `datacore feedback comment`
+## `piloteye-data feedback comment`
 
 补充反馈说明
 
@@ -906,7 +952,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--yes` | — |
 | `--json` | — |
 
-## `datacore feedback accept`
+## `piloteye-data feedback accept`
 
 确认解决
 
@@ -929,7 +975,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--yes` | — |
 | `--json` | — |
 
-## `datacore feedback reopen`
+## `piloteye-data feedback reopen`
 
 验收未通过
 
@@ -952,7 +998,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--yes` | — |
 | `--json` | — |
 
-## `datacore feedback export`
+## `piloteye-data feedback export`
 
 导出作为用户数据的 Markdown 任务书
 
@@ -974,7 +1020,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--output` | — |
 | `--json` | — |
 
-## `datacore conductivity list`
+## `piloteye-data conductivity list`
 
 列出实验中的探索记录和轮次
 
@@ -994,7 +1040,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore conductivity status`
+## `piloteye-data conductivity status`
 
 查看轮次状态与下一步动作
 
@@ -1014,7 +1060,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore conductivity recommend`
+## `piloteye-data conductivity recommend`
 
 提交本轮推荐配方计算
 
@@ -1037,7 +1083,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--wait` | — |
 | `--timeout` | — |
 
-## `datacore conductivity export`
+## `piloteye-data conductivity export`
 
 导出 UniLab、称量单或示例文件
 
@@ -1060,7 +1106,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--output` | — |
 | `--total-mass-g` | — |
 
-## `datacore conductivity train`
+## `piloteye-data conductivity train`
 
 提交五折训练并跟踪状态
 
@@ -1083,7 +1129,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--wait` | — |
 | `--timeout` | — |
 
-## `datacore conductivity compare`
+## `piloteye-data conductivity compare`
 
 比较当前模型与推荐基线
 
@@ -1103,7 +1149,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore conductivity next`
+## `piloteye-data conductivity next`
 
 确认并开启下一轮
 
@@ -1124,7 +1170,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--version` | show program's version number and exit |
 | `--yes` | — |
 
-## `datacore conductivity validate`
+## `piloteye-data conductivity validate`
 
 只读校验实测 CSV
 
@@ -1145,7 +1191,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--timeout` | HTTP 请求超时秒数 |
 | `--version` | show program's version number and exit |
 
-## `datacore conductivity upload`
+## `piloteye-data conductivity upload`
 
 校验并上传实测 CSV
 
@@ -1168,7 +1214,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--yes` | — |
 | `--no-merge` | — |
 
-## `datacore conductivity retry-fold`
+## `piloteye-data conductivity retry-fold`
 
 只重试一个未完成训练折
 
@@ -1190,7 +1236,7 @@ description: 由当前 DataCore CLI 参数定义自动生成的命令与选项�
 | `--fold` | — |
 | `--yes` | — |
 
-## `datacore conductivity decide`
+## `piloteye-data conductivity decide`
 
 记录继续或停止的轮次结论
 

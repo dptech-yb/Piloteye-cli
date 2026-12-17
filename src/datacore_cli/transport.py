@@ -58,14 +58,14 @@ class DataCoreTransport:
                 )
         except httpx.TimeoutException as exc:
             raise DataCoreCliError(
-                "DataCore 请求超时；云端任务可能仍在继续运行",
+                "Piloteye Data 请求超时；云端任务可能仍在继续运行",
                 code="request_timeout",
                 action="运行 status 查看实际状态，不要立即重复提交。",
                 retryable=True,
             ) from exc
         except httpx.HTTPError as exc:
             raise DataCoreCliError(
-                f"无法连接 DataCore：{exc}",
+                f"无法连接 Piloteye Data：{exc}",
                 code="network_error",
                 action="检查网络和 --base-url 后重试。",
                 retryable=True,
@@ -85,7 +85,7 @@ class DataCoreTransport:
             return response.json()
         except ValueError as exc:
             raise DataCoreCliError(
-                "DataCore 返回了无法解析的响应",
+                "Piloteye Data 返回了无法解析的响应",
                 code="invalid_response",
                 details=response.text[:2000],
             ) from exc
@@ -142,7 +142,7 @@ class DataCoreTransport:
             body = {"detail": response.text[:2000]}
         detail = body.get("detail", body) if isinstance(body, dict) else body
         code = "http_error"
-        message = f"DataCore 返回 HTTP {response.status_code}"
+        message = f"Piloteye Data 返回 HTTP {response.status_code}"
         action = ""
         action_url = ""
         retryable = response.status_code >= 500 or response.status_code == 429
@@ -155,7 +155,7 @@ class DataCoreTransport:
         elif detail:
             message = str(detail)
         if response.status_code == 401:
-            action = "运行 datacore auth login 重新登录。"
+            action = "运行 piloteye-data auth login 重新登录。"
             code = "authentication_required"
         elif action_url:
             if action_url.startswith("/"):

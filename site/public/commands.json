@@ -1,12 +1,19 @@
 {
   "schemaVersion": "1",
-  "cli": "datacore",
-  "version": "0.7.0",
+  "cli": "piloteye-data",
+  "aliases": [
+    "pd",
+    "pe data",
+    "piloteye data",
+    "datacore",
+    "dc"
+  ],
+  "version": "0.7.1",
   "generatedFrom": "src/datacore_cli/main.py",
   "commands": [
     {
-      "command": "datacore setup",
-      "summary": "安装 Skills 并登录 DataCore",
+      "command": "piloteye-data setup",
+      "summary": "安装 Skills 并登录 Piloteye Data",
       "arguments": [
         {
           "name": "base_url",
@@ -93,7 +100,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore doctor",
+      "command": "piloteye-data doctor",
       "summary": "检查 CLI、Skills、网络和授权状态",
       "arguments": [
         {
@@ -151,7 +158,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore update",
+      "command": "piloteye-data update",
       "summary": "升级 CLI 并同步 Skills",
       "arguments": [
         {
@@ -219,7 +226,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore uninstall",
+      "command": "piloteye-data uninstall",
       "summary": "从当前 Python 环境移除 CLI 包、授权与 Skills",
       "arguments": [
         {
@@ -287,7 +294,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore auth login",
+      "command": "piloteye-data auth login",
       "summary": "在浏览器中授权当前设备",
       "arguments": [
         {
@@ -385,7 +392,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore auth logout",
+      "command": "piloteye-data auth logout",
       "summary": "撤销当前设备授权",
       "arguments": [
         {
@@ -443,7 +450,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore auth status",
+      "command": "piloteye-data auth status",
       "summary": "查看当前登录身份与授权状态",
       "arguments": [
         {
@@ -501,7 +508,221 @@
       "supportsJson": true
     },
     {
-      "command": "datacore skills install",
+      "command": "piloteye-data login",
+      "summary": "登录（auth login）",
+      "arguments": [
+        {
+          "name": "base_url",
+          "flags": [
+            "--base-url"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": "https://datacore.dp.qifalab.cn"
+        },
+        {
+          "name": "as_json",
+          "flags": [
+            "--json"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "request_id",
+          "flags": [
+            "--request-id"
+          ],
+          "required": false,
+          "help": "为本次调用指定可追踪请求 ID",
+          "choices": [],
+          "default": ""
+        },
+        {
+          "name": "timeout",
+          "flags": [
+            "--timeout"
+          ],
+          "required": false,
+          "help": "HTTP 请求超时秒数",
+          "choices": [],
+          "default": 120.0
+        },
+        {
+          "name": "version",
+          "flags": [
+            "--version"
+          ],
+          "required": false,
+          "help": "show program's version number and exit",
+          "choices": [],
+          "default": null
+        },
+        {
+          "name": "no_browser",
+          "flags": [
+            "--no-browser"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "neware",
+          "flags": [
+            "--neware"
+          ],
+          "required": false,
+          "help": "在常规权限外申请新威通道与历史测点只读查询",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "install_token_stdin",
+          "flags": [
+            "--install-token-stdin"
+          ],
+          "required": false,
+          "help": "从标准输入安全兑换一次性 Agent 安装 Token",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "allow_file_credential",
+          "flags": [
+            "--allow-file-credential"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": false
+        }
+      ],
+      "requiresConfirmation": false,
+      "supportsJson": true
+    },
+    {
+      "command": "piloteye-data whoami",
+      "summary": "查看当前身份（auth status）",
+      "arguments": [
+        {
+          "name": "base_url",
+          "flags": [
+            "--base-url"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": "https://datacore.dp.qifalab.cn"
+        },
+        {
+          "name": "as_json",
+          "flags": [
+            "--json"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "request_id",
+          "flags": [
+            "--request-id"
+          ],
+          "required": false,
+          "help": "为本次调用指定可追踪请求 ID",
+          "choices": [],
+          "default": ""
+        },
+        {
+          "name": "timeout",
+          "flags": [
+            "--timeout"
+          ],
+          "required": false,
+          "help": "HTTP 请求超时秒数",
+          "choices": [],
+          "default": 120.0
+        },
+        {
+          "name": "version",
+          "flags": [
+            "--version"
+          ],
+          "required": false,
+          "help": "show program's version number and exit",
+          "choices": [],
+          "default": null
+        }
+      ],
+      "requiresConfirmation": false,
+      "supportsJson": true
+    },
+    {
+      "command": "piloteye-data logout",
+      "summary": "退出登录（auth logout）",
+      "arguments": [
+        {
+          "name": "base_url",
+          "flags": [
+            "--base-url"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": "https://datacore.dp.qifalab.cn"
+        },
+        {
+          "name": "as_json",
+          "flags": [
+            "--json"
+          ],
+          "required": false,
+          "help": "",
+          "choices": [],
+          "default": false
+        },
+        {
+          "name": "request_id",
+          "flags": [
+            "--request-id"
+          ],
+          "required": false,
+          "help": "为本次调用指定可追踪请求 ID",
+          "choices": [],
+          "default": ""
+        },
+        {
+          "name": "timeout",
+          "flags": [
+            "--timeout"
+          ],
+          "required": false,
+          "help": "HTTP 请求超时秒数",
+          "choices": [],
+          "default": 120.0
+        },
+        {
+          "name": "version",
+          "flags": [
+            "--version"
+          ],
+          "required": false,
+          "help": "show program's version number and exit",
+          "choices": [],
+          "default": null
+        }
+      ],
+      "requiresConfirmation": false,
+      "supportsJson": true
+    },
+    {
+      "command": "piloteye-data skills install",
       "summary": "将内置 Skills 同步到通用 Agent 目录",
       "arguments": [
         {
@@ -589,7 +810,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore skills list",
+      "command": "piloteye-data skills list",
       "summary": "列出 CLI 自带的 Skills",
       "arguments": [
         {
@@ -647,7 +868,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore skills read",
+      "command": "piloteye-data skills read",
       "summary": "读取一个内置 Skill 的完整说明",
       "arguments": [
         {
@@ -713,8 +934,8 @@
       "supportsJson": true
     },
     {
-      "command": "datacore skills uninstall",
-      "summary": "移除 DataCore Skills",
+      "command": "piloteye-data skills uninstall",
+      "summary": "移除 Piloteye Data Skills",
       "arguments": [
         {
           "name": "base_url",
@@ -781,7 +1002,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore quota",
+      "command": "piloteye-data quota",
       "summary": "查看今日自动化额度",
       "arguments": [
         {
@@ -839,7 +1060,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore capabilities",
+      "command": "piloteye-data capabilities",
       "summary": "查看平台开放能力目录",
       "arguments": [
         {
@@ -897,7 +1118,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore project list",
+      "command": "piloteye-data project list",
       "summary": "列出有权访问的项目",
       "arguments": [
         {
@@ -955,7 +1176,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore project show",
+      "command": "piloteye-data project show",
       "summary": "查看项目详情",
       "arguments": [
         {
@@ -1021,7 +1242,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore project lineage",
+      "command": "piloteye-data project lineage",
       "summary": "查看项目数据血缘",
       "arguments": [
         {
@@ -1087,7 +1308,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore project create",
+      "command": "piloteye-data project create",
       "summary": "从 JSON 创建项目",
       "arguments": [
         {
@@ -1165,7 +1386,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore project update",
+      "command": "piloteye-data project update",
       "summary": "从 JSON 更新项目",
       "arguments": [
         {
@@ -1251,7 +1472,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore experiment list",
+      "command": "piloteye-data experiment list",
       "summary": "列出有权访问的实验",
       "arguments": [
         {
@@ -1319,7 +1540,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore experiment show",
+      "command": "piloteye-data experiment show",
       "summary": "查看实验完整记录",
       "arguments": [
         {
@@ -1385,7 +1606,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore experiment lineage",
+      "command": "piloteye-data experiment lineage",
       "summary": "查看实验数据血缘",
       "arguments": [
         {
@@ -1451,7 +1672,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore experiment create",
+      "command": "piloteye-data experiment create",
       "summary": "在任务下从 JSON 创建实验",
       "arguments": [
         {
@@ -1537,7 +1758,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore experiment update",
+      "command": "piloteye-data experiment update",
       "summary": "从 JSON 更新实验",
       "arguments": [
         {
@@ -1623,7 +1844,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore chemical search",
+      "command": "piloteye-data chemical search",
       "summary": "搜索物质",
       "arguments": [
         {
@@ -1719,7 +1940,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore chemical show",
+      "command": "piloteye-data chemical show",
       "summary": "查看物质详情",
       "arguments": [
         {
@@ -1785,7 +2006,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore chemical resolve",
+      "command": "piloteye-data chemical resolve",
       "summary": "批量解析物质名称",
       "arguments": [
         {
@@ -1851,7 +2072,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore booking list",
+      "command": "piloteye-data booking list",
       "summary": "查看预约",
       "arguments": [
         {
@@ -1929,7 +2150,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore booking show",
+      "command": "piloteye-data booking show",
       "summary": "查看预约详情",
       "arguments": [
         {
@@ -1995,7 +2216,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore booking qualified",
+      "command": "piloteye-data booking qualified",
       "summary": "查看可选执行人",
       "arguments": [
         {
@@ -2076,7 +2297,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore booking create",
+      "command": "piloteye-data booking create",
       "summary": "从 JSON 创建预约",
       "arguments": [
         {
@@ -2154,7 +2375,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore booking update",
+      "command": "piloteye-data booking update",
       "summary": "从 JSON 更新预约",
       "arguments": [
         {
@@ -2240,7 +2461,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore booking cancel",
+      "command": "piloteye-data booking cancel",
       "summary": "取消预约",
       "arguments": [
         {
@@ -2316,7 +2537,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent inventory",
+      "command": "piloteye-data reagent inventory",
       "summary": "查询库存",
       "arguments": [
         {
@@ -2414,7 +2635,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent substances",
+      "command": "piloteye-data reagent substances",
       "summary": "查询试剂物质",
       "arguments": [
         {
@@ -2512,7 +2733,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent workbench",
+      "command": "piloteye-data reagent workbench",
       "summary": "查看工作台",
       "arguments": [
         {
@@ -2610,7 +2831,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent tasks",
+      "command": "piloteye-data reagent tasks",
       "summary": "查看任务",
       "arguments": [
         {
@@ -2708,7 +2929,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent task",
+      "command": "piloteye-data reagent task",
       "summary": "查看任务详情",
       "arguments": [
         {
@@ -2774,7 +2995,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent create-task",
+      "command": "piloteye-data reagent create-task",
       "summary": "从 JSON 创建任务",
       "arguments": [
         {
@@ -2852,7 +3073,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent assign",
+      "command": "piloteye-data reagent assign",
       "summary": "指派任务",
       "arguments": [
         {
@@ -2938,7 +3159,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent status",
+      "command": "piloteye-data reagent status",
       "summary": "更新任务状态",
       "arguments": [
         {
@@ -3024,7 +3245,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore reagent confirm",
+      "command": "piloteye-data reagent confirm",
       "summary": "确认任务",
       "arguments": [
         {
@@ -3100,7 +3321,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore neware channel",
+      "command": "piloteye-data neware channel",
       "summary": "按完整电池条码查询候选通道和最近测点",
       "arguments": [
         {
@@ -3178,7 +3399,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore neware records",
+      "command": "piloteye-data neware records",
       "summary": "按 Test ID 读取新威历史测点，支持分页和增量",
       "arguments": [
         {
@@ -3286,7 +3507,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore tool history",
+      "command": "piloteye-data tool history",
       "summary": "查看本人的工具运行历史",
       "arguments": [
         {
@@ -3354,7 +3575,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback new",
+      "command": "piloteye-data feedback new",
       "summary": "在终端与平台 AI 澄清并确认提交",
       "arguments": [
         {
@@ -3490,7 +3711,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback submit",
+      "command": "piloteye-data feedback submit",
       "summary": "提交结构化反馈，缺项返回待问问题",
       "arguments": [
         {
@@ -3618,7 +3839,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback list",
+      "command": "piloteye-data feedback list",
       "summary": "查看反馈及处理进度",
       "arguments": [
         {
@@ -3740,7 +3961,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback show",
+      "command": "piloteye-data feedback show",
       "summary": "查看反馈详情",
       "arguments": [
         {
@@ -3816,7 +4037,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback comment",
+      "command": "piloteye-data feedback comment",
       "summary": "补充反馈说明",
       "arguments": [
         {
@@ -3910,7 +4131,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback accept",
+      "command": "piloteye-data feedback accept",
       "summary": "确认解决",
       "arguments": [
         {
@@ -4006,7 +4227,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback reopen",
+      "command": "piloteye-data feedback reopen",
       "summary": "验收未通过",
       "arguments": [
         {
@@ -4102,7 +4323,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore feedback export",
+      "command": "piloteye-data feedback export",
       "summary": "导出作为用户数据的 Markdown 任务书",
       "arguments": [
         {
@@ -4188,7 +4409,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity list",
+      "command": "piloteye-data conductivity list",
       "summary": "列出实验中的探索记录和轮次",
       "arguments": [
         {
@@ -4245,7 +4466,7 @@
           "name": "experiment",
           "flags": [],
           "required": true,
-          "help": "实验 ID 或 DataCore 实验页面链接",
+          "help": "实验 ID 或 Piloteye Data 实验页面链接",
           "choices": [],
           "default": null
         }
@@ -4254,7 +4475,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity status",
+      "command": "piloteye-data conductivity status",
       "summary": "查看轮次状态与下一步动作",
       "arguments": [
         {
@@ -4320,7 +4541,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity recommend",
+      "command": "piloteye-data conductivity recommend",
       "summary": "提交本轮推荐配方计算",
       "arguments": [
         {
@@ -4416,7 +4637,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity export",
+      "command": "piloteye-data conductivity export",
       "summary": "导出 UniLab、称量单或示例文件",
       "arguments": [
         {
@@ -4517,7 +4738,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity train",
+      "command": "piloteye-data conductivity train",
       "summary": "提交五折训练并跟踪状态",
       "arguments": [
         {
@@ -4613,7 +4834,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity compare",
+      "command": "piloteye-data conductivity compare",
       "summary": "比较当前模型与推荐基线",
       "arguments": [
         {
@@ -4679,7 +4900,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity next",
+      "command": "piloteye-data conductivity next",
       "summary": "确认并开启下一轮",
       "arguments": [
         {
@@ -4755,7 +4976,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity validate",
+      "command": "piloteye-data conductivity validate",
       "summary": "只读校验实测 CSV",
       "arguments": [
         {
@@ -4829,7 +5050,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity upload",
+      "command": "piloteye-data conductivity upload",
       "summary": "校验并上传实测 CSV",
       "arguments": [
         {
@@ -4923,7 +5144,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity retry-fold",
+      "command": "piloteye-data conductivity retry-fold",
       "summary": "只重试一个未完成训练折",
       "arguments": [
         {
@@ -5009,7 +5230,7 @@
       "supportsJson": true
     },
     {
-      "command": "datacore conductivity decide",
+      "command": "piloteye-data conductivity decide",
       "summary": "记录继续或停止的轮次结论",
       "arguments": [
         {

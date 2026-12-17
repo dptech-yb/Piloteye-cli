@@ -29,7 +29,7 @@ if (Test-Path -LiteralPath $InstallRoot) {
         throw "Refusing uninstall from unsafe path: $ResolvedRoot"
     }
     if (-not (Test-Path -LiteralPath $InstallMarker) -and -not (Test-Path -LiteralPath $DataCoreExe)) {
-        throw "Refusing uninstall: $ResolvedRoot is not a DataCore CLI installation."
+        throw "Refusing uninstall: $ResolvedRoot is not a Piloteye Data CLI installation."
     }
 }
 
@@ -58,16 +58,16 @@ if ($Cli) {
         }
         try {
             & $Cli skills uninstall --yes | Out-Null
-            if ($LASTEXITCODE -ne 0) { Write-Warning "DataCore Skills could not be removed automatically." }
-        } catch { Write-Warning "DataCore Skills could not be removed automatically." }
+            if ($LASTEXITCODE -ne 0) { Write-Warning "Piloteye Data Skills could not be removed automatically." }
+        } catch { Write-Warning "Piloteye Data Skills could not be removed automatically." }
     } else {
         try {
             & $Cli skills uninstall --yes | Out-Null
-            if ($LASTEXITCODE -ne 0) { Write-Warning "DataCore Skills could not be removed automatically." }
-        } catch { Write-Warning "DataCore Skills could not be removed automatically." }
+            if ($LASTEXITCODE -ne 0) { Write-Warning "Piloteye Data Skills could not be removed automatically." }
+        } catch { Write-Warning "Piloteye Data Skills could not be removed automatically." }
     }
 } else {
-    Write-Warning "No DataCore CLI was available to clean authorization and Skills."
+    Write-Warning "No Piloteye Data CLI was available to clean authorization and Skills."
 }
 
 if (-not $KeepAuthorization) {
@@ -125,15 +125,15 @@ if (Test-Path -LiteralPath $SkillsParent) {
 }
 
 if ($KeepAuthorization) {
-    Write-Host "DataCore CLI and managed Skills were removed; device authorization was kept."
+    Write-Host "Piloteye Data CLI and managed Skills were removed; device authorization was kept."
 } elseif ($PurgeBackups) {
-    Write-Host "DataCore CLI, managed Skills, backups, and the local device credential were removed."
+    Write-Host "Piloteye Data CLI, managed Skills, backups, and the local device credential were removed."
 } else {
-    Write-Host "DataCore CLI, managed Skills, and the local device credential were removed."
+    Write-Host "Piloteye Data CLI, managed Skills, and the local device credential were removed."
     Write-Host "Safety backups of user-modified Skills, if any, were kept."
 }
 if ($RemoteRevocationWarning) {
-    Write-Warning "Remote session revocation could not be confirmed; revoke this device in DataCore Personal Center if needed."
+    Write-Warning "Remote session revocation could not be confirmed; revoke this device in Piloteye Data Personal Center if needed."
 }
 if (-not $KeepAuthorization -and $env:DATACORE_TOKEN) {
     Write-Warning "DATACORE_TOKEN is still set in the environment; remove it from the environment or secret manager separately."

@@ -100,7 +100,7 @@ class FeedbackEngine:
             elif exc.status_code == 403:
                 exc.action = (
                     "确认令牌具有 feedback:read / feedback:write 权限；"
-                    "旧令牌不会自动扩权，请运行 datacore auth login 重新授权。"
+                    "旧令牌不会自动扩权，请运行 piloteye-data auth login 重新授权。"
                 )
             raise
 

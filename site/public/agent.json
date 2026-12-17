@@ -1,6 +1,6 @@
 {
-  "name": "DataCore CLI",
-  "description": "DataCore CLI and installable Agent Skills",
+  "name": "Piloteye Data CLI",
+  "description": "Piloteye Data CLI and installable Agent Skills",
   "documentation": "https://datacore-cli.dp.cd.mba/",
   "llms": "https://datacore-cli.dp.cd.mba/llms.txt",
   "commands": "https://datacore-cli.dp.cd.mba/commands.json",
