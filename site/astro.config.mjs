@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-	site: 'https://datacore-cli.dp.cd.mba',
+	site: 'https://pd-cli.dp.cd.mba',
 	integrations: [
 		sitemap(),
 		starlight({
@@ -38,7 +38,7 @@ export default defineConfig({
 					tag: 'meta',
 					attrs: {
 						property: 'og:image',
-						content: 'https://datacore-cli.dp.cd.mba/og.png?v=piloteye-data',
+						content: 'https://pd-cli.dp.cd.mba/og.png?v=piloteye-data',
 					},
 				},
 				{ tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
@@ -55,7 +55,7 @@ export default defineConfig({
 					tag: 'meta',
 					attrs: {
 						name: 'twitter:image',
-						content: 'https://datacore-cli.dp.cd.mba/og.png?v=piloteye-data',
+						content: 'https://pd-cli.dp.cd.mba/og.png?v=piloteye-data',
 					},
 				},
 				{
@@ -68,7 +68,7 @@ export default defineConfig({
 						applicationCategory: 'DeveloperApplication',
 						operatingSystem: 'Windows, macOS, Linux',
 						softwareVersion: '0.8.0',
-						url: 'https://datacore-cli.dp.cd.mba/',
+						url: 'https://pd-cli.dp.cd.mba/',
 						codeRepository: 'https://github.com/dptech-yb/Piloteye-cli',
 					}),
 				},

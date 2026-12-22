@@ -41,7 +41,7 @@ datacore = "datacore_cli.main:main"
 dc = "datacore_cli.main:main"
 
 [project.urls]
-Documentation = "https://datacore-cli.dp.cd.mba"
+Documentation = "https://pd-cli.dp.cd.mba"
 Repository = "https://github.com/dptech-yb/Piloteye-cli"
 Issues = "https://github.com/dptech-yb/Piloteye-cli/issues"
 

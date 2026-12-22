@@ -60,7 +60,7 @@ pd skills read datacore
 CLI 已安装、但需要给另一种 Agent 单独同步 Skills 时，可以使用开放 Skills 管理器：
 
 ```bash
-npx skills add https://datacore-cli.dp.cd.mba -g -y
+npx skills add https://pd-cli.dp.cd.mba -g -y
 ```
 
 它会从 Piloteye Data 的标准发现地址读取 Skills，并适配其支持的 Agent。没有 Node.js 时不影响一键安装；Piloteye Data 自带安装器仍会完成通用目录和已检测 Agent 的同步。

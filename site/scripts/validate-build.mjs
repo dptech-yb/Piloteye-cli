@@ -58,7 +58,7 @@ for (const skill of discovery.skills) {
 }
 
 const cname = (await readFile(new URL('CNAME', dist), 'utf8')).trim();
-if (cname !== 'datacore-cli.dp.cd.mba') {
+if (cname !== 'pd-cli.dp.cd.mba') {
   throw new Error('CNAME is missing or invalid');
 }
 

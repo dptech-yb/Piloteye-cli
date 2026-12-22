@@ -32,7 +32,7 @@ pd skills install --agent claude-code --force
 
 如果需要确认 Agent 实际应读取的内容，可运行 `pd skills read datacore`。
 
-也可以用 `npx skills add https://datacore-cli.dp.cd.mba -g -y` 交给标准 Skills 管理器处理。重启或新建 Agent 会话后再验证；多数 Agent 只在会话启动时扫描 Skills。
+也可以用 `npx skills add https://pd-cli.dp.cd.mba -g -y` 交给标准 Skills 管理器处理。重启或新建 Agent 会话后再验证；多数 Agent 只在会话启动时扫描 Skills。
 
 ## 权限不足
 

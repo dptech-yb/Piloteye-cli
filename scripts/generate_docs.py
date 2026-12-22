@@ -262,13 +262,13 @@ Piloteye Data CLI 将平台能力提供给终端、自动化程序和 AI Agent�
 支持项目、实验、物质、预约、试剂、工具记录、UniLab 回传表格、新威数据与电导率预测迭代，
 并沿用当前登录用户的 Piloteye Data 权限。
 
-- 人类文档：https://datacore-cli.dp.cd.mba/
-- 命令清单：https://datacore-cli.dp.cd.mba/commands.json
-- Skills 发现：https://datacore-cli.dp.cd.mba/.well-known/agent-skills/index.json
-- 基础 Skill：https://datacore-cli.dp.cd.mba/skills/datacore/SKILL.md
-- 电导 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md
-- 反馈 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md
-- 新威 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-neware/SKILL.md
+- 人类文档：https://pd-cli.dp.cd.mba/
+- 命令清单：https://pd-cli.dp.cd.mba/commands.json
+- Skills 发现：https://pd-cli.dp.cd.mba/.well-known/agent-skills/index.json
+- 基础 Skill：https://pd-cli.dp.cd.mba/skills/datacore/SKILL.md
+- 电导 Skill：https://pd-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md
+- 反馈 Skill：https://pd-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md
+- 新威 Skill：https://pd-cli.dp.cd.mba/skills/datacore-neware/SKILL.md
 """
     (PUBLIC / "index.md").write_text(index_text, encoding="utf-8")
 
@@ -314,17 +314,17 @@ Piloteye Data CLI 将平台能力提供给终端、自动化程序和 AI Agent�
             {
                 "name": "Piloteye Data CLI",
                 "description": "Piloteye Data CLI and installable Agent Skills",
-                "documentation": "https://datacore-cli.dp.cd.mba/",
-                "llms": "https://datacore-cli.dp.cd.mba/llms.txt",
-                "commands": "https://datacore-cli.dp.cd.mba/commands.json",
+                "documentation": "https://pd-cli.dp.cd.mba/",
+                "llms": "https://pd-cli.dp.cd.mba/llms.txt",
+                "commands": "https://pd-cli.dp.cd.mba/commands.json",
                 "skillDiscovery": (
-                    "https://datacore-cli.dp.cd.mba/.well-known/agent-skills/index.json"
+                    "https://pd-cli.dp.cd.mba/.well-known/agent-skills/index.json"
                 ),
                 "skills": [
-                    "https://datacore-cli.dp.cd.mba/skills/datacore/SKILL.md",
-                    "https://datacore-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md",
-                    "https://datacore-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md",
-                    "https://datacore-cli.dp.cd.mba/skills/datacore-neware/SKILL.md",
+                    "https://pd-cli.dp.cd.mba/skills/datacore/SKILL.md",
+                    "https://pd-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md",
+                    "https://pd-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md",
+                    "https://pd-cli.dp.cd.mba/skills/datacore-neware/SKILL.md",
                 ],
             },
             ensure_ascii=False,

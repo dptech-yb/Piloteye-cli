@@ -34,7 +34,7 @@ Agent 只需要处理三个稳定界面：
 支持标准 Skills 管理器的环境可以直接安装：
 
 ```bash
-npx skills add https://datacore-cli.dp.cd.mba -g -y
+npx skills add https://pd-cli.dp.cd.mba -g -y
 ```
 
 也可以直接读取公开版本：
