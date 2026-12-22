@@ -317,9 +317,7 @@ Piloteye Data CLI 将平台能力提供给终端、自动化程序和 AI Agent�
                 "documentation": "https://pd-cli.dp.cd.mba/",
                 "llms": "https://pd-cli.dp.cd.mba/llms.txt",
                 "commands": "https://pd-cli.dp.cd.mba/commands.json",
-                "skillDiscovery": (
-                    "https://pd-cli.dp.cd.mba/.well-known/agent-skills/index.json"
-                ),
+                "skillDiscovery": "https://pd-cli.dp.cd.mba/.well-known/agent-skills/index.json",
                 "skills": [
                     "https://pd-cli.dp.cd.mba/skills/datacore/SKILL.md",
                     "https://pd-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md",
