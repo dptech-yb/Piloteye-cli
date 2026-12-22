@@ -2,7 +2,7 @@
 
 在终端查询项目、实验、UniLab 回传表格和新威电池数据，管理预约、试剂和反馈，或运行电导率优化流程。CLI 和 Agent Skills 共用平台账号与权限。写入和云端计算仍需显式确认。
 
-完整文档与 Agent 可读入口：[Piloteye Data CLI 文档](https://datacore-cli.dp.cd.mba)
+完整文档与 Agent 可读入口：[Piloteye Data CLI 文档](https://pd-cli.dp.cd.mba)
 
 ## 选择命令入口
 
@@ -47,7 +47,7 @@ Skills 采用开放 Agent Skills 结构，统一安装到 `~/.agents/skills`。�
 如果 CLI 已安装，只想通过标准 Skills 管理器同步到其他 Agent，可以执行：
 
 ```bash
-npx skills add https://datacore-cli.dp.cd.mba -g -y
+npx skills add https://pd-cli.dp.cd.mba -g -y
 ```
 
 ### 交给 Agent 安装
@@ -163,7 +163,7 @@ pd unilab rows --upload-id 42 --all --json
 pd unilab download --upload-id 42 --output original.csv
 ```
 
-将 42 换成 `data.items` 中的文件 ID。账号需要有 UniLab 数据读取权限。同时使用新威请运行 `pd auth login --unilab --neware`。[按设备、日期回溯和下载原件](https://datacore-cli.dp.cd.mba/workflows/unilab/)
+将 42 换成 `data.items` 中的文件 ID。账号需要有 UniLab 数据读取权限。同时使用新威请运行 `pd auth login --unilab --neware`。[按设备、日期回溯和下载原件](https://pd-cli.dp.cd.mba/workflows/unilab/)
 
 ## 新威通道与历史测点（v0.7.0）
 
@@ -176,7 +176,7 @@ pd neware records --test-id 12345 --all --json > records.json
 pd skills read datacore-neware
 ```
 
-将示例 12345 换成通道查询返回的测试 ID。历史数据在 `data.points`。大任务可用 `--limit 500` 逐页读取，保存 `data.nextCursor`，下次用 `--cursor` 续读或取新增测点。[使用说明](https://datacore-cli.dp.cd.mba/workflows/neware/)
+将示例 12345 换成通道查询返回的测试 ID。历史数据在 `data.points`。大任务可用 `--limit 500` 逐页读取，保存 `data.nextCursor`，下次用 `--cursor` 续读或取新增测点。[使用说明](https://pd-cli.dp.cd.mba/workflows/neware/)
 
 `candidate` 只表示同步记录里的唯一候选。查看 `latestDataTime` 和 `latestSample.recordedAt`，向设备控制系统核实实时占用。多条候选、已复用、记录过期或缺失时，请核对条码、测试 ID 和上机时间。查不到记录不代表通道空闲。
 
@@ -196,4 +196,4 @@ pd feedback accept 0123456789abcdef0123456789abcdef --yes
 pd feedback reopen 0123456789abcdef0123456789abcdef --message "确认的例子仍未通过。" --yes
 ```
 
-缺项返回 `feedback_incomplete` 和 `error.details.questions`，不会自动保存为已澄清。平台需开放反馈中心，个人 Token 需 `feedback:read`、`feedback:write`；旧 Token 不会自动扩权。详细字段与示例见[反馈工作流](https://datacore-cli.dp.cd.mba/workflows/feedback/)。
+缺项返回 `feedback_incomplete` 和 `error.details.questions`，不会自动保存为已澄清。平台需开放反馈中心，个人 Token 需 `feedback:read`、`feedback:write`；旧 Token 不会自动扩权。详细字段与示例见[反馈工作流](https://pd-cli.dp.cd.mba/workflows/feedback/)。

@@ -4,13 +4,13 @@ Piloteye Data CLI 将平台能力提供给终端、自动化程序和 AI Agent�
 支持项目、实验、物质、预约、试剂、工具记录、UniLab 回传表格、新威数据与电导率预测迭代，
 并沿用当前登录用户的 Piloteye Data 权限。
 
-- 人类文档：https://datacore-cli.dp.cd.mba/
-- 命令清单：https://datacore-cli.dp.cd.mba/commands.json
-- Skills 发现：https://datacore-cli.dp.cd.mba/.well-known/agent-skills/index.json
-- 基础 Skill：https://datacore-cli.dp.cd.mba/skills/datacore/SKILL.md
-- 电导 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md
-- 反馈 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md
-- 新威 Skill：https://datacore-cli.dp.cd.mba/skills/datacore-neware/SKILL.md
+- 人类文档：https://pd-cli.dp.cd.mba/
+- 命令清单：https://pd-cli.dp.cd.mba/commands.json
+- Skills 发现：https://pd-cli.dp.cd.mba/.well-known/agent-skills/index.json
+- 基础 Skill：https://pd-cli.dp.cd.mba/skills/datacore/SKILL.md
+- 电导 Skill：https://pd-cli.dp.cd.mba/skills/datacore-conductivity/SKILL.md
+- 反馈 Skill：https://pd-cli.dp.cd.mba/skills/datacore-feedback/SKILL.md
+- 新威 Skill：https://pd-cli.dp.cd.mba/skills/datacore-neware/SKILL.md
 
 
 ---
@@ -53,7 +53,7 @@ Agent 只需要处理三个稳定界面：
 支持标准 Skills 管理器的环境可以直接安装：
 
 ```bash
-npx skills add https://datacore-cli.dp.cd.mba -g -y
+npx skills add https://pd-cli.dp.cd.mba -g -y
 ```
 
 也可以直接读取公开版本：
@@ -227,7 +227,7 @@ pd skills read datacore
 CLI 已安装、但需要给另一种 Agent 单独同步 Skills 时，可以使用开放 Skills 管理器：
 
 ```bash
-npx skills add https://datacore-cli.dp.cd.mba -g -y
+npx skills add https://pd-cli.dp.cd.mba -g -y
 ```
 
 它会从 Piloteye Data 的标准发现地址读取 Skills，并适配其支持的 Agent。没有 Node.js 时不影响一键安装；Piloteye Data 自带安装器仍会完成通用目录和已检测 Agent 的同步。
@@ -1781,7 +1781,7 @@ pd skills install --agent claude-code --force
 
 如果需要确认 Agent 实际应读取的内容，可运行 `pd skills read datacore`。
 
-也可以用 `npx skills add https://datacore-cli.dp.cd.mba -g -y` 交给标准 Skills 管理器处理。重启或新建 Agent 会话后再验证；多数 Agent 只在会话启动时扫描 Skills。
+也可以用 `npx skills add https://pd-cli.dp.cd.mba -g -y` 交给标准 Skills 管理器处理。重启或新建 Agent 会话后再验证；多数 Agent 只在会话启动时扫描 Skills。
 
 ## 权限不足
 
